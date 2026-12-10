@@ -36,8 +36,8 @@ public class ZoneManager : GameManagerComponent
 
     public override void GenerateNewWorld()
     {
-        CreateNewZone(-32, 64, ZoneType.Legion);
-        CreateNewZone(32, 64, ZoneType.Arable);
+        CreateNewZone(-32, 64, ZoneType.Forest);
+        CreateNewZone(32, 64, ZoneType.Forest);
         CreateNewZone(-96, 64, ZoneType.Forest);
     }
     
@@ -104,16 +104,15 @@ public class ZoneManager : GameManagerComponent
         }
         
         // Check this zone is a multiple of the zone width multiplier
-        if (bounds.width % GlobalConstants.ZoneWidthMultipleWorldUnits != 0)
+        if (bounds.width % GlobalConstants.TileWidthWorldUnits != 0)
         {
-            Debug.LogError($"A zone was created with width {bounds.width} but all zones must be width {GlobalConstants.ZoneWidthMultipleWorldUnits} world units wide!");
+            Debug.LogError($"A zone was created with width {bounds.width} but all zones must be width {GlobalConstants.TileWidthWorldUnits} world units wide!");
             return false;
         }
 
         return true;
     }
-
-
+    
     public RectInt GetLegionBounds()
     {
         var matching = new List<ZoneModel>();
@@ -185,6 +184,9 @@ public class ZoneManager : GameManagerComponent
         }
         
         if (typesRequired.Count > 0) Debug.LogError("The zone manager is missing zone types for the following types: " + string.Join(", ", typesRequired), this); 
+        
+        if (worldBounds.xMin % GlobalConstants.TileWidthWorldUnits != 0 || worldBounds.width % GlobalConstants.TileWidthWorldUnits != 0) 
+            Debug.LogError("World bounds must be a multiple of TileWidthWorldUnits (a whole number of tiles).");
     }
 
     private void OnDrawGizmos()

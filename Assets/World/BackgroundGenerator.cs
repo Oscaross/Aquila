@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 
 public class BackgroundGenerator : MonoBehaviour
@@ -10,7 +8,7 @@ public class BackgroundGenerator : MonoBehaviour
     [SerializeField] private int midBackgroundLayer = -50;
     [SerializeField] private int closeBackgroundLayer = -25;
     
-    private static readonly int EpicBackgroundSalt = Pseudorandom.SaltOf("epic-background-salt");
+    private static readonly int EpicBackgroundSalt = Pseudorandom.SaltOf("ground-salt");
     
     [SerializeField] private GameObject[] epicBackgrounds;
 

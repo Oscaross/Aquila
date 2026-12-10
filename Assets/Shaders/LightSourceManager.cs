@@ -1,8 +1,5 @@
-using System;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
-[ExecuteAlways]
 public class LightSourceManager : MonoBehaviour
 {
     private const int MaxLights = 32;

@@ -34,7 +34,8 @@ public class LegionSubjectManager : GameManagerComponent
     {
         for (int i = 0; i < initialSubjectCount; i++)
         {
-            CreateNewSubject(Random.Range(-10f, 10f), 0);
+            Debug.Log("Not generating any subjects yet");
+            // CreateNewSubject(Random.Range(-10f, 10f), 0);
         }
     }
 

@@ -37,12 +37,12 @@ public static class ForestGenerator
         var species = ContentRegistry.All<TreeSpecies>().ToList();
         var preset = presets[Pseudorandom.HashRange(0, presets.Length - 1, forest.Id, ForestPresetSalt)];
 
-        int ppu = GlobalConstants.PixelsPerUnit;
+        float ppu = GlobalConstants.PixelsPerUnit;
         int sep = balance.minTreeSeparationPx;
         int jitter = sep; // how far a tree may wander inside its slot 
         int slotW = TreeWidthPx + sep + jitter; // width of each tree slot
-        int startPx = forest.Bounds.xMin * ppu;
-        int widthPx = forest.Bounds.width * ppu;
+        int startPx = Mathf.RoundToInt(forest.Bounds.xMin * ppu);
+        int widthPx = Mathf.RoundToInt(forest.Bounds.width * ppu);
         int slots = Mathf.Max(0,
             (widthPx - jitter - TreeWidthPx) / slotW +
             1); // the last tree must end inside the zone, this is how many available slots there are for trees in this zone

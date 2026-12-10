@@ -1,7 +1,7 @@
-using UnityEngine;
-
 public enum TileGroup
 {
-    None = 0,
-    RockyPineForest = 1
+    R = 0,
+    G = 1,
+    B = 2,
+    Y = 3
 }

@@ -8,10 +8,10 @@ public enum TileLayer
 
 public static class TileLayerExtensions
 {
-    private static readonly TileLayerAttributes ForegroundAttributes = new TileLayerAttributes(0f, 100, 0);
-    private static readonly TileLayerAttributes GroundAttributes = new TileLayerAttributes(0f, 0, 0f);
-    private static readonly TileLayerAttributes NearBackgroundAttributes = new TileLayerAttributes(0.2f, -50, 0.1f);
-    private static readonly TileLayerAttributes MidBackgroundAttributes = new TileLayerAttributes(0.5f, -100, 0.3f);
+    private static readonly TileLayerAttributes ForegroundAttributes = new(0f, 100, 1f, 0);
+    private static readonly TileLayerAttributes GroundAttributes = new(0f, 0, 1f, 0);
+    private static readonly TileLayerAttributes NearBackgroundAttributes = new(0.2f, -50, 0.75f, 1);
+    private static readonly TileLayerAttributes MidBackgroundAttributes = new(0.5f, -100, 0.5f, 1);
     
     public static TileLayerAttributes GetAttributes(this TileLayer layer) => layer switch
     {
@@ -27,12 +27,14 @@ public struct TileLayerAttributes
 {
     public readonly float Haze;
     public readonly int SortingLayer;
-    public readonly float ParallaxFactor;
+    public readonly float FollowFactor;
+    public readonly int BaseY;
 
-    public TileLayerAttributes(float haze, int sortingLayer, float parallaxFactor)
+    public TileLayerAttributes(float haze, int sortingLayer, float followFactor, int baseY)
     {
         Haze = haze;
         SortingLayer = sortingLayer;
-        ParallaxFactor = parallaxFactor;
+        FollowFactor = followFactor;
+        BaseY = baseY;
     }
 }
