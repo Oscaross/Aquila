@@ -1,4 +1,4 @@
-using System;
+using System.Linq;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -18,13 +18,27 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
     private FellableTreeData data;
 
     private int TicksPerGrowthPhase =>
-        Ticks.FromSeconds(GameSession.Current.Context.Balance.forestry.secondsToFullyGrow / data.Species.saplings.Length);
+        Ticks.FromSeconds(GameSession.Current.Context.Balance.forestry.secondsToFullyGrow / saplings.Length);
 
     private int currentGrowthPhase;
+    private Sprite[] saplings;
     
     public void Bind(FellableTreeData model, WorldContext save)
     {
         data = model;
+        
+        // i.e. a Birch tree species needs all the growth sprites for Birch trees
+        TreeSpeciesType speciesType = data.Species.type;
+        Sapling saplingModel = ContentRegistry.All<Sapling>().First(s => s.treeSpecies == speciesType);
+        
+        if (saplingModel == null)
+        {
+            Debug.LogError("No sapling model exists for the tree species type " + speciesType + ". Create one with a growth phase (3 at the time of writing) and register under a 'Sapling' ScriptableObject. Make sure the existing Sapling object has the right species under Tree Species.");
+            return;
+        }
+        
+        saplings = saplingModel.growthPhases;
+        
         ResolveSprites(); 
     }
 
@@ -34,7 +48,7 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         
         Debug.Log("Ticks elapsed since planting: " + tickDelta);
         currentGrowthPhase = Mathf.FloorToInt((float) tickDelta / TicksPerGrowthPhase);
-        currentGrowthPhase = Mathf.Clamp(currentGrowthPhase, 0, data.Species.saplings.Length); // we can only display from sapling phase 1 to the max sapling phase from the species
+        currentGrowthPhase = Mathf.Clamp(currentGrowthPhase, 0, saplings.Length); // we can only display from sapling phase 1 to the max sapling phase from the species
         ResolveSprites();
         
     }
@@ -50,14 +64,14 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         }
         
         // Growth phase needs to be less than saplings.Length if it's a non-fully grown sapling 
-        if (currentGrowthPhase < data.Species.saplings.Length)
+        if (currentGrowthPhase < saplings.Length)
         {
             leaves.enabled = false;
             trunk.enabled = false;
             stump.enabled = false;
             sapling.enabled = true;
 
-            sapling.sprite = data.Species.saplings[currentGrowthPhase];
+            sapling.sprite = saplings[currentGrowthPhase];
         }
         else
         {

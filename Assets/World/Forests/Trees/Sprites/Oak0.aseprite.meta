@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 458cc963d1a16d14789f125f813f7f88
+guid: 605321e5d8f99024eaba48c65b46b86a
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -74,7 +74,7 @@ ScriptedImporter:
   previousAsepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 1
     defaultPivotAlignment: 6
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -87,7 +87,7 @@ ScriptedImporter:
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 1
     defaultPivotAlignment: 6
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -98,7 +98,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 0
+  platformSettingsDirtyTick: 639326736162059566
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -123,7 +123,28 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Pine0
+  - name: Stump
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 6
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 126
+      y: 4
+      width: 21
+      height: 7
+    spriteID: d53161beb8d3b194592560e50da69b2d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 126, y: 4}
+  - name: Trunk
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 6
@@ -133,9 +154,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 127
-      height: 271
-    spriteID: 425b6d0b5123ba74d96d3ed3a1a1dee2
+      width: 114
+      height: 177
+    spriteID: 5ec577d0aaa55c1459681afc0e58d8d3
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -144,24 +165,81 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: Leaves
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 6
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 189
+      width: 128
+      height: 117
+    spriteID: 1203c6e80fe5bac429a845c9e9d2b094
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 189}
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -649842024
-    name: Pine0
-    layerFlags: 0
+    guid: -938817057
+    name: Stump
+    layerFlags: 3
     layerType: 0
     blendMode: 0
     cells:
-    - name: Pine0
+    - name: Stump
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 25
+        x: 45
         y: 0
-        width: 127
-        height: 271
-      spriteId: 425b6d0b5123ba74d96d3ed3a1a1dee2
+        width: 21
+        height: 7
+      spriteId: d53161beb8d3b194592560e50da69b2d
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 1
+    guid: 1588549932
+    name: Trunk
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Trunk
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 7
+        y: 2
+        width: 114
+        height: 177
+      spriteId: 5ec577d0aaa55c1459681afc0e58d8d3
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 2
+    guid: 723504390
+    name: Leaves
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Leaves
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 4
+        y: 72
+        width: 128
+        height: 117
+      spriteId: 1203c6e80fe5bac429a845c9e9d2b094
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -177,8 +255,44 @@ ScriptedImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 160, y: 288}
+  canvasSize: {x: 144, y: 192}
   previousTextureSize: {x: 256, y: 512}

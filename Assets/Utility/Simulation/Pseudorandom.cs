@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// When you want deterministic random behaviour. Deterministic random behaviour ("pseudorandomness") is where outcomes/generation appears random but it is directly tied to a seed.
@@ -47,7 +48,14 @@ public static class Pseudorandom
     /// <param name="salt">The second value to determine the outcome, usually we want a salt here that stays the same for all random outcomes of this nature.</param>
     /// <returns>A psuedorandom integer between min (inclusive) and max (exclusive).</returns>
     public static int HashRange(int min, int max, int a, int salt)
-        => min + (int)(HashUint(a, salt) % (uint)(max - min));
+    {
+        if (min == 0 && min == max)
+        {
+            Debug.LogError("Will get a DivideByZeroException. Min and max were both zero. Did you forget that HashRange is max exclusive (don't pass Arr.Length - 1 to max, pass Arr.Length)!");
+        }
+        
+        return min + (int)(HashUint(a, salt) % (uint)(max - min));
+    }
     
     private static uint HashUint(int a, int salt)
     {

@@ -185,7 +185,7 @@ public class ZoneManager : GameManagerComponent
         
         if (typesRequired.Count > 0) Debug.LogError("The zone manager is missing zone types for the following types: " + string.Join(", ", typesRequired), this); 
         
-        if (worldBounds.xMin % GlobalConstants.TileWidthWorldUnits != 0 || worldBounds.width % GlobalConstants.TileWidthWorldUnits != 0) 
+        if (worldBounds.width % GlobalConstants.TileWidthWorldUnits != 0) 
             Debug.LogError("World bounds must be a multiple of TileWidthWorldUnits (a whole number of tiles).");
     }
 

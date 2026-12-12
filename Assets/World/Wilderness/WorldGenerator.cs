@@ -23,6 +23,11 @@ public class WorldGenerator : MonoBehaviour
 
     private GroundSurface[] groundBySlot;
     
+    [Tooltip("Game balance for forests such as tree health or minimum tree separation.")]
+    [SerializeField] private ForestryBalance forestryBalance;
+    [Tooltip("")]
+    [SerializeField] private SpeciesPreset[] presets;
+    
     private void Awake() 
     {
         legion = GetComponentInParent<Legion>();
@@ -36,9 +41,13 @@ public class WorldGenerator : MonoBehaviour
 
     private void Generate()
     {
-        // Spawn the epic background for the main level (index = 0)
-        generator.SpawnEpicBackground(0);
-        
+        GenerateGround();
+        GenerateBackgrounds();
+        GenerateForests();
+    }
+
+    private void GenerateGround()
+    {
         GenerateTilemapFor(TileLayer.Ground, groundRoot);
         
         // Scan through the placed ground tiles, and register them in order
@@ -50,6 +59,27 @@ public class WorldGenerator : MonoBehaviour
             int first = Mathf.RoundToInt((go.transform.position.x - b.xMin) / GlobalConstants.TileWidthWorldUnits);
             var surface = go.GetComponent<GroundSurface>();
             for (int k = 0; k < tile.width; k++) groundBySlot[first + k] = surface;
+        }
+    }
+
+    private void GenerateBackgrounds()
+    {
+        // Spawn the epic background for the main level (index = 0)
+        generator.SpawnEpicBackground(0);
+    }
+
+    private void GenerateForests()
+    {
+        TreeSpeciesTypeWeight[][] presetsWeights = new TreeSpeciesTypeWeight[presets.Length][];
+
+        for (int i = 0; i < presets.Length; i++)
+        {
+            presetsWeights[i] = presets[i].weights;
+        }
+        
+        foreach (var forest in legion.ZoneManager.GetAllZones().Where(z => z.Type == ZoneType.Forest))
+        {
+            ForestGenerator.GenerateForest((ForestZone) forest, 0.5f, presetsWeights, forestryBalance);
         }
     }
     

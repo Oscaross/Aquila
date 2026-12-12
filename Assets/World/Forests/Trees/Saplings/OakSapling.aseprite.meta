@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5503d263c7afe3d4586a685069fa83dc
+guid: 3fef70cd8cfffa54681b6398df2ad00c
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -74,7 +74,7 @@ ScriptedImporter:
   previousAsepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 1
     defaultPivotAlignment: 6
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -87,7 +87,7 @@ ScriptedImporter:
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 1
     defaultPivotAlignment: 6
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -98,7 +98,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 0
+  platformSettingsDirtyTick: 639326918137007323
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -123,7 +123,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Oak0
+  - name: Phase2
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 6
@@ -133,9 +133,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 185
-      height: 223
-    spriteID: 47abb09296bf3e64893be104dd35b23d
+      width: 56
+      height: 61
+    spriteID: ef7e702b19a29c849b81cd2f5690a1aa
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -144,24 +144,102 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: Phase1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 6
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 73
+      width: 26
+      height: 33
+    spriteID: 2ad1dd2c23f47df49bb682fc4bfa353b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 73}
+  - name: Phase0
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 6
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 38
+      y: 73
+      width: 11
+      height: 16
+    spriteID: 067c34438c7013f43847196bcad901fb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 38, y: 73}
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -830799099
-    name: Oak0
-    layerFlags: 0
+    guid: 1326575149
+    name: Phase2
+    layerFlags: 3
     layerType: 0
     blendMode: 0
     cells:
-    - name: Oak0
+    - name: Phase2
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 21
-        y: -1
-        width: 185
-        height: 223
-      spriteId: 47abb09296bf3e64893be104dd35b23d
+        x: 27
+        y: 0
+        width: 56
+        height: 61
+      spriteId: ef7e702b19a29c849b81cd2f5690a1aa
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 1
+    guid: 1729859676
+    name: Phase1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Phase1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 46
+        y: 0
+        width: 26
+        height: 33
+      spriteId: 2ad1dd2c23f47df49bb682fc4bfa353b
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 2
+    guid: 163775735
+    name: Phase0
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Phase0
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 53
+        y: 0
+        width: 11
+        height: 16
+      spriteId: 067c34438c7013f43847196bcad901fb
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -177,8 +255,44 @@ ScriptedImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 240, y: 240}
-  previousTextureSize: {x: 256, y: 256}
+  canvasSize: {x: 144, y: 192}
+  previousTextureSize: {x: 64, y: 128}

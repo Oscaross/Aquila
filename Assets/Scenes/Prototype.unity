@@ -2743,6 +2743,13 @@ MonoBehaviour:
   groundRoot: {fileID: 1847778679}
   nearBackgroundRoot: {fileID: 455625795}
   midBackgroundRoot: {fileID: 673642395}
+  forestryBalance: {fileID: 11400000, guid: e857b4deac196aa4c9a9f447084b2207, type: 2}
+  presets:
+  - weights:
+    - Type: 1
+      Weight: 1
+    - Type: 0
+      Weight: 1
 --- !u!114 &2023149707
 MonoBehaviour:
   m_ObjectHideFlags: 0

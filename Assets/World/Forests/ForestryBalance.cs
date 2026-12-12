@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ForestryBalance", menuName = "Scriptable Objects/ForestryBalance")]
+[CreateAssetMenu(fileName = "ForestryBalance", menuName = "Scriptable Objects/Forests/ForestryBalance")]
 public class ForestryBalance : ScriptableObject
 {
     [Tooltip("A lumberjack normally deals 1 hit of damage per chop.")]

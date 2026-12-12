@@ -35,7 +35,7 @@ public static class ForestGenerator
         }
 
         var species = ContentRegistry.All<TreeSpecies>().ToList();
-        var preset = presets[Pseudorandom.HashRange(0, presets.Length - 1, forest.Id, ForestPresetSalt)];
+        var preset = presets[Pseudorandom.HashRange(0, presets.Length, forest.Id, ForestPresetSalt)];
 
         float ppu = GlobalConstants.PixelsPerUnit;
         int sep = balance.minTreeSeparationPx;
@@ -74,6 +74,6 @@ public static class ForestGenerator
             Debug.LogError($"No tree species of type {type} in the content registry!");
             return null;
         }
-        return ofType[Pseudorandom.HashRange(0, ofType.Count - 1, k, TreeSpeciesVariantSalt)].Key;
+        return ofType[Pseudorandom.HashRange(0, ofType.Count, k, TreeSpeciesVariantSalt)].Key;
     }
 }

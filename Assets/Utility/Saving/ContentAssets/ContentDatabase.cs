@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
 /// <summary>
@@ -40,8 +39,10 @@ public static class ContentRegistry
 
     private static Dictionary<string, ContentAsset> Build()
     {
+        var manifest = Resources.Load<ContentManifest>("ContentManifest");  
+        
         var dict = new Dictionary<string, ContentAsset>();
-        foreach (ContentAsset a in Resources.LoadAll<ContentAsset>("Content"))
+        foreach (var a in manifest.assets)
         {
             if (string.IsNullOrEmpty(a.Key))
                 throw new InvalidOperationException($"Empty/null content key found in the asset file {a.name}!");

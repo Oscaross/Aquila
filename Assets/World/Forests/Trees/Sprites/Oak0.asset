@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e1e833078b808245a56fcd91f25515b, type: 3}
+  m_Name: Oak0
+  m_EditorClassIdentifier: 
+  key: trees:oak0
+  type: 1
+  trunk: {fileID: -6176409745623173800, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
+  saplings: []
+  leaves: {fileID: -65489197436622815, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
+  stump: {fileID: 5073091203296574585, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
