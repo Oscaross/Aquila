@@ -2114,6 +2114,7 @@ MonoBehaviour:
   - {fileID: 523121394}
   - {fileID: 152429220}
   - {fileID: 1868031256}
+  worldGenerator: {fileID: 2023149706}
   gameBalance: {fileID: 11400000, guid: 943bcb4fa4998dc4b80eb256c5a43c7c, type: 2}
 --- !u!1 &1335300795
 GameObject:
@@ -2743,13 +2744,7 @@ MonoBehaviour:
   groundRoot: {fileID: 1847778679}
   nearBackgroundRoot: {fileID: 455625795}
   midBackgroundRoot: {fileID: 673642395}
-  forestryBalance: {fileID: 11400000, guid: e857b4deac196aa4c9a9f447084b2207, type: 2}
-  presets:
-  - weights:
-    - Type: 1
-      Weight: 1
-    - Type: 0
-      Weight: 1
+  treePrefab: {fileID: 7540993449673069271, guid: 9f38e6f1b69297143991f9ad43a3ec02, type: 3}
 --- !u!114 &2023149707
 MonoBehaviour:
   m_ObjectHideFlags: 0

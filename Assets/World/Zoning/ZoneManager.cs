@@ -34,8 +34,14 @@ public class ZoneManager : GameManagerComponent
         }
     }
 
-    public override void GenerateNewWorld()
+    public override void ResolveReferences(WorldContext context)
     {
+        foreach (var z in zoneInstances) z.SpawnContent(context);
+    }
+
+    public override void GenerateNewWorld(WorldState state)
+    {
+        save = state;
         CreateNewZone(-32, 64, ZoneType.Forest);
         CreateNewZone(32, 64, ZoneType.Forest);
         CreateNewZone(-96, 64, ZoneType.Forest);
@@ -51,9 +57,7 @@ public class ZoneManager : GameManagerComponent
 
         ZoneModel data = prefab.CreateModel(bounds);
         Zones.Add(data);
-        Zone z = SetupZone(data, prefab);
-        
-        z.OnZoneCreated();
+        prefab.GenerateContent(data, save);
     }
 
     // Creates a zone from an existing data template

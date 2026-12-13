@@ -2,78 +2,56 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+/// <summary>
+/// Defines how a Forest zone behaves, which is responsible for spawning, managing and destroying trees as they are harvested by Lumberjacks. Derives from the base Zone class.
+/// </summary>
+
 public class ForestZone : Zone<ForestZoneModel>
 {
-    #region Boilerplate
     public override ZoneType Type => ZoneType.Forest;
 
     private EntityStore<FellableTreeData> TreeData => GameSession.Current.State.ZoneState.FellableTrees;
-    
-    protected override void OnBind(WorldContext context)
+
+    private readonly List<FellableTree> treeInstances = new();
+    private Legion legion;
+
+    private void Awake() => legion = GetComponentInParent<Legion>();
+
+    // NEW GAME ONLY. Runs on the PREFAB: use only the parameters, never instance fields
+    // (legion, treeInstances, transform), because the prefab's Awake never ran.
+    protected override void OnGenerateContent(ForestZoneModel model, WorldState state)
     {
-        // load trees from save and reconstruct them
-        foreach (var t in TreeData.Items.Where(data => !data.HasBeenFelled && data.ZoneID == Id))
-        {
-            SpawnTree(t, context);
-        }
+        var balance = GameSession.Current.GameBalance.forestry;
+        var presetWeights = balance.presets.Select(p => p.weights).ToArray();
+
+        foreach (var tree in ForestGenerator.GenerateForest(model, 0.5f, presetWeights, balance))
+            state.ZoneState.FellableTrees.Add(tree);
     }
-    
-    #endregion
 
-    private List<FellableTree> treeInstances = new();
-
-    private void CreateNewTree(FellableTreeData data, WorldContext context)
+    // EVERY GAME. Runs on the INSTANCE, after the ground exists, so GetYPosAt is valid here.
+    public override void SpawnContent(WorldContext context)
     {
-        TreeData.Add(data);
-        SpawnTree(data, context);
+        foreach (var t in TreeData.Items.Where(d => !d.HasBeenFelled && d.ZoneID == Id))
+            SpawnTree(t, context);
     }
 
     private void SpawnTree(FellableTreeData tree, WorldContext context)
     {
-        // The x position is stored in pixels, not world units so we must convert back into world units when we put into world space
-        var instance = Instantiate(GameSession.Current.Context.Balance.forestry.treePrefab, new Vector3(tree.XPosPx / (float) GlobalConstants.PixelsPerUnit, 0f, 0f), Quaternion.identity, transform);
-        
+        float worldX = tree.XPosPx / GlobalConstants.PixelsPerUnit;
+        var instance = Instantiate(context.Balance.forestry.treePrefab,
+                                   new Vector3(worldX, legion.GetYPosAt(worldX), 0f),
+                                   Quaternion.identity, transform);
+        instance.Bind(tree, context);
         treeInstances.Add(instance);
         context.Registry.Register(instance);
     }
 
-    #region Worldgen
-
-    /// <summary>
-    /// Defines the aesthetics of each forest, giving a mix of trees in different forests with certain weightings.
-    /// </summary>
-    private static readonly TreeSpeciesTypeWeight[][] ForestPresets =
-    {
-        new[] { new TreeSpeciesTypeWeight(TreeSpeciesType.Oak, 4), new TreeSpeciesTypeWeight(TreeSpeciesType.Birch, 2) },
-        new[] { new TreeSpeciesTypeWeight(TreeSpeciesType.Birch, 1), new TreeSpeciesTypeWeight(TreeSpeciesType.Oak, 3) },
-        new[] { new TreeSpeciesTypeWeight(TreeSpeciesType.Pine, 5), new TreeSpeciesTypeWeight(TreeSpeciesType.Birch, 1) },
-    };
-
-    public override void OnZoneCreated()
-    {
-        // var newTrees = ForestGenerator.GenerateForest(this, 0.5f, ForestPresets, GameSession.Current.Context.Balance.forestry);
-        //
-        // foreach (var t in newTrees)
-        // {
-        //     CreateNewTree(t, GameSession.Current.Context);
-        // }
-    }
-
-    #endregion
-
     private void FixedUpdate()
     {
-        // Every 1 real world second, trigger an update to all trees
         var currTick = GameSession.Current.TicksElapsed;
-        
         if (currTick % Ticks.PerSecond == 0)
-        {
             foreach (var t in treeInstances) t.Refresh(currTick);
-        }
     }
 }
 
-public class ForestZoneModel : ZoneModel
-{
-    
-}
+public class ForestZoneModel : ZoneModel { }

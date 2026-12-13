@@ -13,6 +13,13 @@ MonoBehaviour:
   m_Name: ForestryBalance
   m_EditorClassIdentifier: 
   treeMaxHealth: 25
-  secondsToFullyGrow: 1200
+  secondsToFullyGrow: 25
   perForestCarryingCapacity: 0.4
-  treePrefab: {fileID: 7593733682304993616, guid: 03795444305ee954d8057ba1d2c878b9, type: 3}
+  minTreeSeparationPx: 8
+  presets:
+  - weights:
+    - Type: 0
+      Weight: 1
+    - Type: 1
+      Weight: 1
+  treePrefab: {fileID: 7540993449673069271, guid: 9f38e6f1b69297143991f9ad43a3ec02, type: 3}

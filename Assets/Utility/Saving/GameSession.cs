@@ -50,6 +50,7 @@ public class GameSession : MonoBehaviour
         "Game managers are responsible for configuring and rebuilding the world around them from given state. Each sector of the game (i.e. subjects, buildings, ...) should have its own manager.")]
     [SerializeField]
     private GameManagerComponent[] gameManagers;
+    [SerializeField] private WorldGenerator worldGenerator;
 
     /// <summary>
     /// The current save file that we are using 
@@ -69,6 +70,7 @@ public class GameSession : MonoBehaviour
 
     [Tooltip("Object that all parts of the game use that involve balance. Includes information like yield from trees, how long trees take to grow, yield multipliers in winter, etc...")]
     [SerializeField] private GameBalance gameBalance;
+    public GameBalance GameBalance => gameBalance;
 
     private bool isWorldReady;
 
@@ -107,7 +109,7 @@ public class GameSession : MonoBehaviour
     {
         try
         {
-            Begin(JsonConvert.DeserializeObject<WorldState>(json, Settings));
+            Begin(JsonConvert.DeserializeObject<WorldState>(json, Settings), false);
         }
         catch (JsonException e)
         {
@@ -117,9 +119,12 @@ public class GameSession : MonoBehaviour
         }
         
         // any non-JSON error escapes here then gets thrown anyways, which is good because it means it's a bug not caused by the core save architecture itself but rather another part
+        Debug.Log("Successfully loaded save! Path:");
         
-        RaiseWorldReady();
-        Debug.Log("Successfully loaded save!");
+        Debug.Log(Application.persistentDataPath);
+        #if UNITY_EDITOR
+                UnityEditor.EditorUtility.RevealInFinder(DevSavePath);   // opens Explorer with the file selected
+        #endif
     }
 
     private void RaiseWorldReady()
@@ -164,18 +169,19 @@ public class GameSession : MonoBehaviour
     public void NewGame(int seed)
     {
         Debug.Log("Generating a fresh save (a new game, not loading from a save file).");
-        Begin(new WorldState { Seed = seed });
-        foreach (var manager in gameManagers) manager.GenerateNewWorld();
-        RaiseWorldReady();
+        Begin(new WorldState { Seed = seed }, true);
     }
     
-    private void Begin(WorldState state)
+    private void Begin(WorldState state, bool isNew)
     {
         State = state;
         Context = new WorldContext(new EntityRegistry(), gameBalance);
-        
-        foreach (var manager in gameManagers) manager.Restore(State, Context);
-        foreach (var manager in gameManagers) manager.ResolveReferences(Context);
+
+        if (isNew) foreach (var m in gameManagers) m.GenerateNewWorld(State); // data only: zones, trees, everything
+        foreach (var m in gameManagers) m.Restore(State, Context); // build zones from data
+        worldGenerator.Generate(); // build ground
+        foreach (var m in gameManagers) m.ResolveReferences(Context); // spawn entities onto the ground
+        RaiseWorldReady();
     }
 
     private void Start()
@@ -184,7 +190,7 @@ public class GameSession : MonoBehaviour
 
         if (request.SavePath != null) LoadSave(request.SavePath);
         else if (request.Seed.HasValue) NewGame(request.Seed.Value);
-        else                            StartFromInspector();
+        else StartFromInspector();
     }
     
     private void StartFromInspector()

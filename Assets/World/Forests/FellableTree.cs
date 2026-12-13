@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -5,15 +6,15 @@ using UnityEngine;
 public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
 {
     [Tooltip("The leaves (i.e. to apply a shader to during the seasons).")]
-    private SpriteRenderer leaves;
+    [SerializeField] private SpriteRenderer leaves;
     [Tooltip("The trunk and the branches, aka the wooden part of the tree that is NOT the stump that gets left after chopping.")]
-    private SpriteRenderer trunk;
+    [SerializeField] private SpriteRenderer trunk;
     [Tooltip("The stump that gets left behind after the tree is felled.")]
-    private SpriteRenderer stump;
+    [SerializeField] private SpriteRenderer stump;
     [Tooltip("A single sprite that gets rendered, when all the others are false and we have a sapling.")]
-    private SpriteRenderer sapling;
-    
-    public int Id { get; }
+    [SerializeField] private SpriteRenderer sapling;
+
+    public int Id => data.Id;
     
     private FellableTreeData data;
 
@@ -29,11 +30,15 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         
         // i.e. a Birch tree species needs all the growth sprites for Birch trees
         TreeSpeciesType speciesType = data.Species.type;
-        Sapling saplingModel = ContentRegistry.All<Sapling>().First(s => s.treeSpecies == speciesType);
+        Sapling saplingModel;
         
-        if (saplingModel == null)
+        try
         {
-            Debug.LogError("No sapling model exists for the tree species type " + speciesType + ". Create one with a growth phase (3 at the time of writing) and register under a 'Sapling' ScriptableObject. Make sure the existing Sapling object has the right species under Tree Species.");
+            saplingModel = ContentRegistry.All<Sapling>().First(s => s.treeSpecies == speciesType);
+        }
+        catch (InvalidOperationException _)
+        {
+            Debug.LogError("No sapling model exists for the tree species type " + speciesType + ". Create one with a growth phase (3 total at the time of writing) and register under a 'Sapling' ScriptableObject. Make sure the existing Sapling object has the right species under Tree Species.");
             return;
         }
         

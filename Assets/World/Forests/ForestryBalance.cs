@@ -11,6 +11,8 @@ public class ForestryBalance : ScriptableObject
     [Range(0f, 1f)] public float perForestCarryingCapacity = 0.4f;
     [Tooltip("No tree's centre can be closer than this value to another tree's centre.")]
     [Range(0, 32)] public int minTreeSeparationPx = 8;
+    [Tooltip("The ratios for each possible forest preset of trees.")]
+    public SpeciesPreset[] presets;
     
     public FellableTree treePrefab;
 }

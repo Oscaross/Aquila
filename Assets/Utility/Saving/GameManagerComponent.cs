@@ -17,13 +17,15 @@ public abstract class GameManagerComponent : MonoBehaviour
     /// NOTE: Do NOT write code that reconstructs from existing state in here, that belongs in the Restore(WorldState s) method.
     /// For example, the zone manager overrides this to generate the legion, forest, arable zones that the player first gets when they start a new run.
     /// </summary>
-    public virtual void GenerateNewWorld() {}
+    public virtual void GenerateNewWorld(WorldState state) {}
     /// <summary>
     /// Each manager must provide the save-wide EntityRegistry object with a reference to each IFindable object. That is, any object that this manager is responsible for with an ID (i.e. it might be cross-referenced
     /// by some other component in the game) MUST be passed to the registry object before the game can proceed. 
     /// </summary>
     /// <param name="context">The save-wide context containing things like the registry, which contains the ID => Instance mappings for any IFindable entity.</param>
     public virtual void ResolveReferences(WorldContext context) {}
+    
+    public virtual void Init(WorldState state, WorldContext ctx) {}
 
     /// <summary>
     /// Spawns an instance of the object that the data model stored in JSON defines, registering it with the registry, calling its Bind method and putting it into the world.

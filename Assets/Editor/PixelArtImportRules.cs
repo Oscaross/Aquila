@@ -41,8 +41,8 @@ public class PixelArtImportRules : AssetPostprocessor
         if (assetImporter is not AsepriteImporter ase) return;
         if (!assetImporter.importSettingsMissing) return; // Important! Stops us from changing ALL our pivots we've set up from before...
 
-        ase.pivotSpace = PivotSpaces.Local;
-        ase.pivotAlignment = SpriteAlignment.BottomLeft;
+        ase.pivotSpace = PivotSpaces.Canvas;
+        ase.pivotAlignment = IsGroundTile(assetPath) ? SpriteAlignment.BottomLeft : SpriteAlignment.BottomCenter;
         ase.spritePixelsPerUnit = GlobalConstants.PixelsPerUnit;
         ase.filterMode = FilterMode.Point;
     }
@@ -64,5 +64,14 @@ public class PixelArtImportRules : AssetPostprocessor
                 Debug.LogError($"Sprite '{sprite.name}' in {assetPath} has non-integer pivot {p}px.",
                     AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath));
         }
+    }
+    
+    // Ground tiles have a different pivot alignment structure, so check if it's one of these.
+    static bool IsGroundTile(string path)
+    {
+        using var file = AsepriteReader.ReadFile(path); // our own copy, so dispose it
+        foreach (var chunk in file.frameData[0].chunks)
+            if (chunk is LayerChunk l && l.name == "Collider") return true; // share the constant with the baker
+        return false;
     }
 }

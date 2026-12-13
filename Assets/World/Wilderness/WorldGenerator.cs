@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -23,10 +24,8 @@ public class WorldGenerator : MonoBehaviour
 
     private GroundSurface[] groundBySlot;
     
-    [Tooltip("Game balance for forests such as tree health or minimum tree separation.")]
-    [SerializeField] private ForestryBalance forestryBalance;
-    [Tooltip("")]
-    [SerializeField] private SpeciesPreset[] presets;
+    [Tooltip("A template object containing all the components and transforms required for a fellable tree.")]
+    [SerializeField] private FellableTree treePrefab;
     
     private void Awake() 
     {
@@ -34,16 +33,10 @@ public class WorldGenerator : MonoBehaviour
         generator = GetComponent<BackgroundGenerator>();
     }
 
-    private void OnEnable()
-    {
-        GameSession.WhenWorldReady(Generate); // when the world is ready - paint it!
-    }
-
-    private void Generate()
+    public void Generate()
     {
         GenerateGround();
         GenerateBackgrounds();
-        GenerateForests();
     }
 
     private void GenerateGround()
@@ -67,31 +60,25 @@ public class WorldGenerator : MonoBehaviour
         // Spawn the epic background for the main level (index = 0)
         generator.SpawnEpicBackground(0);
     }
-
-    private void GenerateForests()
-    {
-        TreeSpeciesTypeWeight[][] presetsWeights = new TreeSpeciesTypeWeight[presets.Length][];
-
-        for (int i = 0; i < presets.Length; i++)
-        {
-            presetsWeights[i] = presets[i].weights;
-        }
-        
-        foreach (var forest in legion.ZoneManager.GetAllZones().Where(z => z.Type == ZoneType.Forest))
-        {
-            ForestGenerator.GenerateForest((ForestZone) forest, 0.5f, presetsWeights, forestryBalance);
-        }
-    }
     
     public float GetYPosAt(float xPos)
     {
-        if (groundBySlot == null) return 0f; // world not generated yet
+        // world not generated yet
+        if (groundBySlot == null)
+        {
+            Debug.LogError("GetYPosAt was accessed but no ground slot was found. You must wait for WhenWorldReady to be raised before calling this function.");
+            return 0f;
+        }
 
         var b = legion.ZoneManager.WorldBounds;
         int slot = Mathf.Clamp(Mathf.FloorToInt((xPos - b.xMin) / GlobalConstants.TileWidthWorldUnits),
             0, groundBySlot.Length - 1);
         var surface = groundBySlot[slot];
-        if (!surface) return 0f; // skipped slot
+        if (!surface)
+        {
+            Debug.LogError($"GetYPosAt was accessed but no ground slot was found at x = {xPos}. Check that the heightmap for the ground tile you are walking over has a complete range of heights in its 'Collider' layer.");
+            return 0f; // skipped slot
+        }
 
         int col = Mathf.Clamp(Mathf.FloorToInt((xPos - surface.transform.position.x) * GlobalConstants.PixelsPerUnit),
             0, surface.profile.heights.Length - 1);

@@ -30,15 +30,6 @@ public class LegionSubjectManager : GameManagerComponent
         }
     }
 
-    public override void GenerateNewWorld()
-    {
-        for (int i = 0; i < initialSubjectCount; i++)
-        {
-            Debug.Log("Not generating any subjects yet");
-            // CreateNewSubject(Random.Range(-10f, 10f), 0);
-        }
-    }
-
     private void OnValidate()
     {
         HashSet<Profession> requiredDefinitions = Enum.GetValues(typeof(Profession)).Cast<Profession>().ToHashSet();

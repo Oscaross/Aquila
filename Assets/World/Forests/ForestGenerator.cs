@@ -25,7 +25,7 @@ public static class ForestGenerator
     /// <param name="presets">The mix of different species desired i.e. 0.8 oak and 0.2 birch.</param>
     /// <param name="balance">Balancing constants such as tree width or minimum separation.</param>
     /// <returns>An array of generated tree position data ready for instantiating/saving.</returns>
-    public static FellableTreeData[] GenerateForest(ForestZone forest, float fillChance,
+    public static FellableTreeData[] GenerateForest(ForestZoneModel forest, float fillChance,
         TreeSpeciesTypeWeight[][] presets, ForestryBalance balance)
     {
         if (presets.Length == 0)
