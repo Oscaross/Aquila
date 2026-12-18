@@ -74,7 +74,7 @@ ScriptedImporter:
   previousAsepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 1
     defaultPivotAlignment: 6
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -87,7 +87,7 @@ ScriptedImporter:
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
-    layerImportMode: 1
+    layerImportMode: 0
     defaultPivotSpace: 1
     defaultPivotAlignment: 6
     customPivotPosition: {x: 0.5, y: 0.5}
@@ -98,7 +98,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 0
+  platformSettingsDirtyTick: 639327949798445832
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -123,7 +123,28 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: path-forest-1
+  - name: dirt pre merge
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 6
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 108
+      width: 256
+      height: 91
+    spriteID: 8babb997c4d0eff4c96864b611b0c51f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 108}
+  - name: Behind
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 6
@@ -135,7 +156,7 @@ ScriptedImporter:
       y: 4
       width: 257
       height: 96
-    spriteID: 3e89d78ca93413a4ab498c9546a4d221
+    spriteID: 0b02bf27cdc3f4b4d95f743a19e78cc8
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -147,13 +168,31 @@ ScriptedImporter:
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: 1901728641
-    name: path-forest-1
-    layerFlags: 0
+    guid: -1805822506
+    name: dirt pre merge
+    layerFlags: 3
     layerType: 0
     blendMode: 0
     cells:
-    - name: path-forest-1
+    - name: dirt pre merge
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 1
+        width: 256
+        height: 91
+      spriteId: 8babb997c4d0eff4c96864b611b0c51f
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 1
+    guid: -1138465246
+    name: Behind
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Behind
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
@@ -161,7 +200,7 @@ ScriptedImporter:
         y: 0
         width: 257
         height: 96
-      spriteId: 3e89d78ca93413a4ab498c9546a4d221
+      spriteId: 0b02bf27cdc3f4b4d95f743a19e78cc8
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -177,8 +216,44 @@ ScriptedImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 256, y: 96}
-  previousTextureSize: {x: 512, y: 128}
+  previousTextureSize: {x: 512, y: 256}

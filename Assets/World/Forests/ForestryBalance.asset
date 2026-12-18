@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ForestryBalance
   m_EditorClassIdentifier: 
   treeMaxHealth: 25
-  secondsToFullyGrow: 25
+  secondsToFullyGrow: 5
   perForestCarryingCapacity: 0.4
   minTreeSeparationPx: 8
   presets:

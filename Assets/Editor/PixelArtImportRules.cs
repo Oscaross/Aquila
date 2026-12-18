@@ -45,6 +45,7 @@ public class PixelArtImportRules : AssetPostprocessor
         ase.pivotAlignment = IsGroundTile(assetPath) ? SpriteAlignment.BottomLeft : SpriteAlignment.BottomCenter;
         ase.spritePixelsPerUnit = GlobalConstants.PixelsPerUnit;
         ase.filterMode = FilterMode.Point;
+        ase.generatePhysicsShape = true;
     }
 
     // Sliced sheets: validate every sprite after import.

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -23,7 +24,16 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
 
     private int currentGrowthPhase;
     private Sprite[] saplings;
-    
+
+    private PolygonCollider2D trunkCollider;
+    private PolygonCollider2D stumpCollider;
+
+    private void Awake()
+    {
+        trunkCollider = trunk.GetComponent<PolygonCollider2D>();
+        stumpCollider = stump.GetComponent<PolygonCollider2D>();
+    }
+
     public void Bind(FellableTreeData model, WorldContext save)
     {
         data = model;
@@ -46,14 +56,14 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         
         ResolveSprites(); 
     }
-
+    
+    // performance critical: ticks each second
     public void Refresh(long currentTick)
     {
-        long tickDelta = currentTick - data.PlantedAtTick;
+        int phase = Mathf.Clamp(Mathf.FloorToInt((float)(currentTick - data.PlantedAtTick) / TicksPerGrowthPhase), 0, saplings.Length);
+        if (phase == currentGrowthPhase) return; // nothing changed so prevent wasting work by resolving sprites
         
-        Debug.Log("Ticks elapsed since planting: " + tickDelta);
-        currentGrowthPhase = Mathf.FloorToInt((float) tickDelta / TicksPerGrowthPhase);
-        currentGrowthPhase = Mathf.Clamp(currentGrowthPhase, 0, saplings.Length); // we can only display from sapling phase 1 to the max sapling phase from the species
+        currentGrowthPhase = phase;
         ResolveSprites();
         
     }
@@ -71,10 +81,10 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         // Growth phase needs to be less than saplings.Length if it's a non-fully grown sapling 
         if (currentGrowthPhase < saplings.Length)
         {
-            leaves.enabled = false;
-            trunk.enabled = false;
-            stump.enabled = false;
-            sapling.enabled = true;
+            SetPart(leaves, false);
+            SetPart(trunk, false);
+            SetPart(stump, false);
+            SetPart(sapling, true);
 
             sapling.sprite = saplings[currentGrowthPhase];
         }
@@ -83,11 +93,53 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
             leaves.sprite = species.leaves;
             trunk.sprite = species.trunk;
             stump.sprite = species.stump;
+            
+            SetPart(leaves, true);
+            SetPart(trunk, true);
+            SetPart(stump, true);
+            SetPart(sapling, false);
+            
+            // only the trunk and stump are selectable by the player
+            FitColliderToSprite(trunkCollider, trunk.sprite);
+            FitColliderToSprite(stumpCollider, stump.sprite);
+        }
+    }
+    
+    // Ensure that both the sprite and any colliders associated with this part of the tree are toggled
+    private void SetPart(SpriteRenderer sr, bool toggled)
+    {
+        sr.enabled = toggled;
+        if (sr.TryGetComponent(out PolygonCollider2D col)) col.enabled = toggled;
+    }
+    
+    // A collider is fitted once when it is added. When the sprites change during growth phases/the season cycle we must rebuild the collider.
+    // This allows the player to pick trees with accurate collider shapes when they want them cut down.
+    private static void FitColliderToSprite(PolygonCollider2D collider, Sprite sprite)
+    {
+        int count = sprite.GetPhysicsShapeCount();
+        var paths = new List<Vector2>[count];
 
-            sapling.enabled = false;
-            trunk.enabled = true;
-            leaves.enabled = true;
-            stump.enabled = true;
+        // read all paths and measure their combined bounds
+        Vector2 min = new(float.MaxValue, float.MaxValue), max = new(float.MinValue, float.MinValue);
+        for (int i = 0; i < count; i++)
+        {
+            paths[i] = new List<Vector2>();
+            sprite.GetPhysicsShape(i, paths[i]);
+            foreach (var p in paths[i])
+            {
+                min = Vector2.Min(min, p); 
+                max = Vector2.Max(max, p);
+            }
+        }
+
+        // shift the shape so its bounds sit where the rendered sprite actually is
+        Vector2 delta = (Vector2)sprite.bounds.center - (min + max) * 0.5f;
+
+        collider.pathCount = count;
+        for (int i = 0; i < count; i++)
+        {
+            for (int j = 0; j < paths[i].Count; j++) paths[i][j] += delta;
+            collider.SetPath(i, paths[i]);
         }
     }
 }
