@@ -125,7 +125,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: path-forest-1
     originalName: 
-    pivot: {x: 0.5, y: 0}
+    pivot: {x: 0.5, y: -0.20952381}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -134,8 +134,8 @@ ScriptedImporter:
       x: 4
       y: 4
       width: 256
-      height: 95
-    spriteID: ba97332f8630f26458c7246250435563
+      height: 105
+    spriteID: 1fcb9dfd010272746bb7f15cc9f0d510
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -158,10 +158,10 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 0
-        y: 0
+        y: 22
         width: 256
-        height: 95
-      spriteId: ba97332f8630f26458c7246250435563
+        height: 105
+      spriteId: 1fcb9dfd010272746bb7f15cc9f0d510
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -177,8 +177,8 @@ ScriptedImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
-  generatePhysicsShape: 0
+  generatePhysicsShape: 1
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 256, y: 96}
+  canvasSize: {x: 256, y: 128}
   previousTextureSize: {x: 512, y: 128}
