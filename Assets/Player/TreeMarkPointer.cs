@@ -10,10 +10,29 @@ public class TreeMarkPointer : MonoBehaviour
 {
     private Camera cam;
     private FellableTree selectedTree;
-
+    [SerializeField] private InputActionReference markTree;
+    
     private void Awake()
     {
         cam = Camera.main;
+    }
+
+    private void OnEnable()
+    {
+        markTree.action.Enable();
+        markTree.action.performed += OnMarkTree;
+    }
+
+    private void OnDisable()
+    {
+        markTree.action.Disable();
+        markTree.action.performed -= OnMarkTree;
+
+    }
+
+    private void OnMarkTree(InputAction.CallbackContext ctx)
+    {
+        if (selectedTree) selectedTree.MarkForFelling();
     }
 
     private void LateUpdate()
@@ -49,6 +68,7 @@ public class TreeMarkPointer : MonoBehaviour
         else
         {
             if (selectedTree) Highlighter.Unhighlight(selectedTree.gameObject, selectedTree); // we're not mousing over any tree, so remove the old highlight
+            selectedTree = null;
         }
     }
 }

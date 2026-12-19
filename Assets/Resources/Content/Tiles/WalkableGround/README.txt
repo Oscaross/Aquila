@@ -16,7 +16,9 @@ Will throw an error on an imported resource if:
 
 ## YOU MUST: ##
 
-1. Import ground tile assets with a hidden layer called PRECISELY "Collider"
+TODO: Make it do by index ordering, top layer is the front, middle is the collider/path and the bottom layer is the behind 
+
+1. Import ground tile assets with a hidden layer called PRECISELY "Path"
 2. Add an EdgeCollider2D component to it.
 3. Add a GroundSurface component to it.
 

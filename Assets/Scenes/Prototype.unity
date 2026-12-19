@@ -315,7 +315,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1938204889
-  m_SortingLayer: 3
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: -5009351758753655452, guid: 1c82e86f9a6e9c94e8752b35bd734577, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -511,7 +511,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 463
+    m_Bits: 1487
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 4aabf24b0f5309f499c18a96b9337f33, type: 2}
   m_TargetDisplay: 0
@@ -1062,6 +1062,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4953d1cfc42399a42ac5538d8020a68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  markTree: {fileID: -7661766538985064357, guid: bd8122e1ff37ee142b70a0f045ba6724, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2600,7 +2601,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 208194957
-  m_SortingLayer: 6
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 3588997651308108596, guid: 62a75ef244fe6aa4bbdf742b47199ab8, type: 3}
   m_Color: {r: 0.13333334, g: 0.21176471, b: 0.23921569, a: 1}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   key: ground:forest0
   group: 0
-  prefab: {fileID: 978027730575475481, guid: bdc21092d86758648ab0e3be49cbd698, type: 3}
+  prefab: {fileID: 1820826814103221682, guid: 7e97329629a97b042ae23ed897546f0e, type: 3}
   zone: 2
   layer: 1
   debugHighlight: 0

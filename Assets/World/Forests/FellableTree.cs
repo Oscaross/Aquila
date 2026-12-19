@@ -14,6 +14,8 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
     [SerializeField] private SpriteRenderer stump;
     [Tooltip("A single sprite that gets rendered, when all the others are false and we have a sapling.")]
     [SerializeField] private SpriteRenderer sapling;
+    [Tooltip("A mark that gets custom drawn for each tree to fit its sprite that appears/disappears when the player queues a tree for felling.")]
+    [SerializeField] private SpriteRenderer fellMarker;
 
     public int Id => data.Id;
     
@@ -27,11 +29,16 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
 
     private PolygonCollider2D trunkCollider;
     private PolygonCollider2D stumpCollider;
+    private PolygonCollider2D leavesCollider;
+
+    private Shaker shaker;
 
     private void Awake()
     {
         trunkCollider = trunk.GetComponent<PolygonCollider2D>();
         stumpCollider = stump.GetComponent<PolygonCollider2D>();
+        leavesCollider = leaves.GetComponent<PolygonCollider2D>();
+        shaker = GetComponent<Shaker>();
     }
 
     public void Bind(FellableTreeData model, WorldContext save)
@@ -65,7 +72,17 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         
         currentGrowthPhase = phase;
         ResolveSprites();
-        
+    }
+    
+    /// <summary>
+    /// If unmarked, adds the tree to the lumberjack work queue. If marked, removes it.
+    /// If a lumberjack was already working on it, or some damage has been done, the tree remains partially damaged and the lumberjack will stop targetting the tree immediately.
+    /// </summary>
+    public void MarkForFelling()
+    {
+        data.IsMarkedForFelling = !data.IsMarkedForFelling;
+        ResolveSprites();
+        shaker.Shake();
     }
 
     private void ResolveSprites()
@@ -90,18 +107,23 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         }
         else
         {
+            SetPart(fellMarker, data.IsMarkedForFelling); // if the tree is marked, then toggle the marker, otherwise toggle it off
+                
             leaves.sprite = species.leaves;
             trunk.sprite = species.trunk;
             stump.sprite = species.stump;
+            fellMarker.sprite = species.fellMarker;
             
             SetPart(leaves, true);
             SetPart(trunk, true);
             SetPart(stump, true);
             SetPart(sapling, false);
             
-            // only the trunk and stump are selectable by the player
+            // the selectables must have a collider so the game engine knows where the mouse cursor is pointing to look at them
+            // TODO: this should be component-ised in the future, because lots of things will be hoverable and selectable. This logic is not dependent on trees
             FitColliderToSprite(trunkCollider, trunk.sprite);
             FitColliderToSprite(stumpCollider, stump.sprite);
+            FitColliderToSprite(leavesCollider, leaves.sprite);
         }
     }
     
@@ -162,6 +184,7 @@ public class FellableTreeData : EntityData
     public long PlantedAtTick;
     public int XPosPx;
     public bool HasBeenFelled;
+    public bool IsMarkedForFelling;
     public string SpeciesID;
 
     [JsonIgnore] public TreeSpecies Species => ContentRegistry.Get<TreeSpecies>(SpeciesID);

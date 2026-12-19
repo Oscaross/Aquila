@@ -141,6 +141,15 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""HighlightObject"",
+                    ""type"": ""Button"",
+                    ""id"": ""31e3a713-0552-4bf9-b898-7c4286bfe1c4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -198,6 +207,17 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""937465a9-5e9e-4d6e-91af-00c761ce55bd"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""HighlightObject"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -215,6 +235,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         m_Gameplay_Sprint = m_Gameplay.FindAction("Sprint", throwIfNotFound: true);
         m_Gameplay_ToggleBuildMode = m_Gameplay.FindAction("ToggleBuildMode", throwIfNotFound: true);
         m_Gameplay_Move = m_Gameplay.FindAction("Move", throwIfNotFound: true);
+        m_Gameplay_HighlightObject = m_Gameplay.FindAction("HighlightObject", throwIfNotFound: true);
     }
 
     ~@Controls()
@@ -355,6 +376,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Sprint;
     private readonly InputAction m_Gameplay_ToggleBuildMode;
     private readonly InputAction m_Gameplay_Move;
+    private readonly InputAction m_Gameplay_HighlightObject;
     public struct GameplayActions
     {
         private @Controls m_Wrapper;
@@ -362,6 +384,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         public InputAction @Sprint => m_Wrapper.m_Gameplay_Sprint;
         public InputAction @ToggleBuildMode => m_Wrapper.m_Gameplay_ToggleBuildMode;
         public InputAction @Move => m_Wrapper.m_Gameplay_Move;
+        public InputAction @HighlightObject => m_Wrapper.m_Gameplay_HighlightObject;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -380,6 +403,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Move.started += instance.OnMove;
             @Move.performed += instance.OnMove;
             @Move.canceled += instance.OnMove;
+            @HighlightObject.started += instance.OnHighlightObject;
+            @HighlightObject.performed += instance.OnHighlightObject;
+            @HighlightObject.canceled += instance.OnHighlightObject;
         }
 
         private void UnregisterCallbacks(IGameplayActions instance)
@@ -393,6 +419,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Move.started -= instance.OnMove;
             @Move.performed -= instance.OnMove;
             @Move.canceled -= instance.OnMove;
+            @HighlightObject.started -= instance.OnHighlightObject;
+            @HighlightObject.performed -= instance.OnHighlightObject;
+            @HighlightObject.canceled -= instance.OnHighlightObject;
         }
 
         public void RemoveCallbacks(IGameplayActions instance)
@@ -422,5 +451,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         void OnSprint(InputAction.CallbackContext context);
         void OnToggleBuildMode(InputAction.CallbackContext context);
         void OnMove(InputAction.CallbackContext context);
+        void OnHighlightObject(InputAction.CallbackContext context);
     }
 }

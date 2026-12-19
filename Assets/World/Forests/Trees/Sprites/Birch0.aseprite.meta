@@ -123,48 +123,6 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Log
-    originalName: 
-    pivot: {x: -1.2954545, y: 0}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 275
-      width: 44
-      height: 187
-    spriteID: 817946463f4458e448d487aff14dc721
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 275}
-  - name: Branches
-    originalName: 
-    pivot: {x: -0.16101696, y: -0.76521736}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 152
-      width: 118
-      height: 115
-    spriteID: 7d316bfd5e16a4340a36e5ce5a968078
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 152}
   - name: Leaves
     originalName: 
     pivot: {x: 0, y: -0.5642857}
@@ -174,7 +132,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 4
+      y: 209
       width: 144
       height: 140
     spriteID: 960160d6cdf695143b832590086fb4e9
@@ -185,46 +143,73 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
+    uvTransform: {x: 4, y: 209}
+  - name: FellMarker
+    originalName: 
+    pivot: {x: -10.285714, y: -4.833333}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 44
+      y: 357
+      width: 7
+      height: 6
+    spriteID: 0d4562cfe34e1cc47943dbf802b94e0d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 44, y: 357}
+  - name: Stump
+    originalName: 
+    pivot: {x: -1.90625, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 357
+      width: 32
+      height: 9
+    spriteID: 534c0f4e665f90243a6cb01d8b784dc3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 357}
+  - name: Trunk
+    originalName: 
+    pivot: {x: -0.16101696, y: -0.030456854}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 118
+      height: 197
+    spriteID: f4abb39266838dd449bc9d203ce6a9cb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
   spriteSheetImportData: []
   asepriteLayers:
-  - layerIndex: 0
-    guid: 1502599712
-    name: Log
-    layerFlags: 3
-    layerType: 0
-    blendMode: 0
-    cells:
-    - name: Log
-      frameIndex: 0
-      additiveSortOrder: 0
-      cellRect:
-        x: 57
-        y: 0
-        width: 44
-        height: 187
-      spriteId: 817946463f4458e448d487aff14dc721
-    linkedCells: []
-    parentIndex: -1
-  - layerIndex: 1
-    guid: -21685430
-    name: Branches
-    layerFlags: 3
-    layerType: 0
-    blendMode: 0
-    cells:
-    - name: Branches
-      frameIndex: 0
-      additiveSortOrder: 0
-      cellRect:
-        x: 19
-        y: 88
-        width: 118
-        height: 115
-      spriteId: 7d316bfd5e16a4340a36e5ce5a968078
-    linkedCells: []
-    parentIndex: -1
-  - layerIndex: 2
+  - layerIndex: 3
     guid: 723504390
     name: Leaves
     layerFlags: 3
@@ -240,6 +225,60 @@ ScriptedImporter:
         width: 144
         height: 140
       spriteId: 960160d6cdf695143b832590086fb4e9
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 2
+    guid: -313614311
+    name: FellMarker
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: FellMarker
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 72
+        y: 29
+        width: 7
+        height: 6
+      spriteId: 0d4562cfe34e1cc47943dbf802b94e0d
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 0
+    guid: -938817057
+    name: Stump
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Stump
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 61
+        y: 0
+        width: 32
+        height: 9
+      spriteId: 534c0f4e665f90243a6cb01d8b784dc3
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 1
+    guid: 1588549932
+    name: Trunk
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Trunk
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 19
+        y: 6
+        width: 118
+        height: 197
+      spriteId: f4abb39266838dd449bc9d203ce6a9cb
     linkedCells: []
     parentIndex: -1
   platformSettings:

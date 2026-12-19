@@ -11,7 +11,7 @@ using UnityEngine;
 
 public class WalkableGroundColliderGenerator : AssetPostprocessor
 {
-    private const string ColliderLayer = "Collider"; // the name that layers have to be recognised as requiring this collider
+    private const string ColliderLayer = "Path"; // the name that layers have to be recognised as requiring this collider
 
     public override uint GetVersion() => 1; // change when this logic is changed so existing colliders auto-refresh
 

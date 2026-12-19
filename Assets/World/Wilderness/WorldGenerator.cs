@@ -128,6 +128,7 @@ public class WorldGenerator : MonoBehaviour
     {
         var placed = Instantiate(tile.prefab, pos, Quaternion.identity, root);
         placed.transform.localPosition = pos;
+        placed.GetComponent<SpriteRenderer>().sortingLayerID = SortingLayer.NameToID("Ground");
         spawnedTiles.Add((placed, tile));
     }
     

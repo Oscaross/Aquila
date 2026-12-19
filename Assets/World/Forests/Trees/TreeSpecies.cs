@@ -7,4 +7,5 @@ public class TreeSpecies : ContentAsset
     public Sprite trunk;
     public Sprite leaves;
     public Sprite stump;
+    public Sprite fellMarker;
 }
