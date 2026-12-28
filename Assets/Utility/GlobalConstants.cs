@@ -16,4 +16,9 @@ public static class GlobalConstants
     /// An arbitrarily large vertical size to prevent errors when we go over a zone. If they have a vertical component in the future then I'll change this.
     /// </summary>
     public static int ZoneHeightWorldUnits = 40;
+    /// <summary>
+    /// We auto-generate "channels" or heightmaps from authored pixel art. This is the name that the layers have to be for the system to read the pixel data and generate
+    /// the correct heightmap.
+    /// </summary>
+    public static string PathHeightmapGeneratorLayerName = "Path";
 }

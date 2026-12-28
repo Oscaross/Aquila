@@ -27,7 +27,7 @@ public class LegionSubject : MonoBehaviour, IEntity<LegionSubjectModel>, IFindab
     public float Morale => data.Morale;
 
     public Profession Profession =>
-        (IsEmployed) ? currentWorkspace.RequiredProfession : Profession.Unemployed;
+        IsEmployed ? currentWorkspace.RequiredProfession : Profession.Unemployed;
 
     private ProfessionBehaviour behaviour;
 

@@ -14,6 +14,7 @@ public class Pathfinder : MonoBehaviour
     [SerializeField] private float arrivalThreshold = 0.1f;
 
     private Rigidbody2D rb;
+    private Legion legion;
     private Vector2 destination;
     private Action onArrive;
     private bool isMoving;
@@ -23,7 +24,11 @@ public class Pathfinder : MonoBehaviour
     public Direction Facing => facing;
     public bool IsMoving => isMoving;
 
-    private void Awake() => rb = GetComponent<Rigidbody2D>();
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        legion = GetComponentInParent<Legion>();
+    }
 
     /// <summary>
     /// Moves the GameObject towards the desired location.
@@ -73,13 +78,14 @@ public class Pathfinder : MonoBehaviour
             // We've arrived.
             var callback = onArrive;
             isMoving = false;
-            onArrive = null;
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            onArrive = null; 
             callback?.Invoke();
             return;        
         }
 
         SetFacing(DirectionExtensions.FromDelta(dx));
-        rb.linearVelocity = new Vector2(facing.Sign() * moveSpeed, rb.linearVelocity.y);
+
+        float x = rb.position.x + moveSpeed * Time.fixedDeltaTime * facing.Sign();
+        rb.MovePosition(new Vector3(x, legion.GetYPosAt(x), 0f));
     }
 }

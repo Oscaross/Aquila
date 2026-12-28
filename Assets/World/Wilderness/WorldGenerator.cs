@@ -76,7 +76,7 @@ public class WorldGenerator : MonoBehaviour
         var surface = groundBySlot[slot];
         if (!surface)
         {
-            Debug.LogError($"GetYPosAt was accessed but no ground slot was found at x = {xPos}. Check that the heightmap for the ground tile you are walking over has a complete range of heights in its 'Collider' layer.");
+            Debug.LogError($"GetYPosAt was accessed but no ground slot was found at x = {xPos}. Check that the heightmap for the ground tile you are walking over has a complete range of heights in its 'Path' layer.");
             return 0f; // skipped slot
         }
 

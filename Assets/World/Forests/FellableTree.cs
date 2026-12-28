@@ -38,7 +38,7 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         trunkCollider = trunk.GetComponent<PolygonCollider2D>();
         stumpCollider = stump.GetComponent<PolygonCollider2D>();
         leavesCollider = leaves.GetComponent<PolygonCollider2D>();
-        shaker = GetComponent<Shaker>();
+        shaker = GetComponentInChildren<Shaker>();
     }
 
     public void Bind(FellableTreeData model, WorldContext save)

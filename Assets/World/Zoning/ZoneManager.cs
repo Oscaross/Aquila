@@ -44,7 +44,7 @@ public class ZoneManager : GameManagerComponent
         save = state;
         CreateNewZone(-32, 64, ZoneType.Forest);
         CreateNewZone(32, 64, ZoneType.Forest);
-        CreateNewZone(-96, 64, ZoneType.Forest);
+        CreateNewZone(-96, 64, ZoneType.Arable);
     }
     
     private void CreateNewZone(int xMin, int width, ZoneType type)

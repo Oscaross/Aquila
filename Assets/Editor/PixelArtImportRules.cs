@@ -72,7 +72,7 @@ public class PixelArtImportRules : AssetPostprocessor
     {
         using var file = AsepriteReader.ReadFile(path); // our own copy, so dispose it
         foreach (var chunk in file.frameData[0].chunks)
-            if (chunk is LayerChunk l && l.name == "Collider") return true; // share the constant with the baker
+            if (chunk is LayerChunk l && l.name == GlobalConstants.PathHeightmapGeneratorLayerName) return true; // share the constant with the baker
         return false;
     }
 }
