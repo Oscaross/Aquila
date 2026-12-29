@@ -101,7 +101,7 @@ public class WorldGenerator : MonoBehaviour
         int xMin = Mathf.FloorToInt(WorldToLayer(layer, bounds.xMin));
         int xMax = Mathf.CeilToInt(WorldToLayer(layer, bounds.xMax));
         int salt = Pseudorandom.SaltOf($"tile-choice-{layer}"); // each layer has a different salt to prevent correlation
-
+        Tile previous = null;
         int x = xMin;
         while (x < xMax)
         {
@@ -115,7 +115,9 @@ public class WorldGenerator : MonoBehaviour
                 continue;
             }
 
-            var tile = candidates[Pseudorandom.HashRange(0, candidates.Length, x, salt)];
+            int pick = Pseudorandom.HashRange(0, candidates.Length, x, salt);
+            if (candidates[pick] == previous) pick = (pick + 1) % candidates.Length;
+            var tile = previous = candidates[pick];
             SpawnTile(tile, layerRoot, new Vector2(x, attrs.BaseY)); // localPosition under layerRoot
             x += tile.width * (int) GlobalConstants.TileWidthWorldUnits;
         }

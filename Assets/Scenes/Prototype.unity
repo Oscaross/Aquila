@@ -2108,7 +2108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startMode: 0
-  devSeed: 12345
+  devSeed: 0
   devScenario: {fileID: 0}
   logSavingToConsole: 1
   gameManagers:

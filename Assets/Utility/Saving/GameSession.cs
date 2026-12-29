@@ -196,7 +196,7 @@ public class GameSession : MonoBehaviour
     private void StartFromInspector()
     {
         if (startMode == StartMode.Scenario && devScenario != null) LoadFromJson(devScenario.text);
-        else NewGame(devSeed);
+        else NewGame(devSeed != 0 ? devSeed : UnityEngine.Random.Range(1, int.MaxValue));
     }
     
     // temporary, allows us to just use f5 and f9 to test whether the game can rebuild itself and save everything it needs to competently. Later this can just be refactored into a UI endpoint
