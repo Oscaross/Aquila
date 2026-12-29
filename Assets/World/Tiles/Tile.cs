@@ -5,8 +5,6 @@ using UnityEngine.Serialization;
 [CreateAssetMenu(fileName = "Tile", menuName = "Scriptable Objects/Worldgen/Tile")]
 public class Tile : ContentAsset
 {
-    [Tooltip("Unique group that this tile is a part of. For example, a rocky lake scene group.")]
-    public TileGroup group;
     [Tooltip("The prefab instance that will be spawned when we spawn this tile.")]
     public GameObject prefab;
     [Tooltip("The zone that this tile occurs in.")]
