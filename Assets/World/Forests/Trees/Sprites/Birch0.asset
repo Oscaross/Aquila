@@ -16,5 +16,5 @@ MonoBehaviour:
   type: 0
   trunk: {fileID: 3568683477822456148, guid: c31531f0e0183a14db17155a23aff34d, type: 3}
   leaves: {fileID: 4918193508451546654, guid: c31531f0e0183a14db17155a23aff34d, type: 3}
-  stump: {fileID: -671374982183050213, guid: 9f6ce5a0831551345a5f3ffb9b4578ba, type: 3}
+  stump: {fileID: -8499921350618215919, guid: c31531f0e0183a14db17155a23aff34d, type: 3}
   fellMarker: {fileID: -2714761900848622604, guid: c31531f0e0183a14db17155a23aff34d, type: 3}

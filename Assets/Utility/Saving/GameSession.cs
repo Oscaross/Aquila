@@ -58,14 +58,21 @@ public class GameSession : MonoBehaviour
     public WorldState State { get; private set; }
 
     public WorldContext Context { get; private set; }
+
     /// <summary>
     /// How many ticks (calls of FixedUpdate(), set in Ticks.cs but I made it 50 when I wrote this comment) have occurred since this save was created. Use to derive "time elapsed" anywhere.
     /// </summary>
-    public long TicksElapsed { get; private set; }
+    public long TicksElapsed => State.TicksElapsed;
 
     private void FixedUpdate()
     {
-        TicksElapsed++;
+        if (State == null)
+        {
+            Debug.LogError("Tick system will not work because the GameSession has a null state.");
+            return;
+        }
+        
+        State.TicksElapsed++;
     }
 
     [Tooltip("Object that all parts of the game use that involve balance. Includes information like yield from trees, how long trees take to grow, yield multipliers in winter, etc...")]

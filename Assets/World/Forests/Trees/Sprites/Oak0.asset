@@ -15,6 +15,6 @@ MonoBehaviour:
   key: trees:oak0
   type: 1
   trunk: {fileID: -6176409745623173800, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
-  leaves: {fileID: -65489197436622815, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
+  leaves: {fileID: -3042827668547788661, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
   stump: {fileID: 5073091203296574585, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
-  fellMarker: {fileID: -1094419229934218299, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}
+  fellMarker: {fileID: -333674677313558199, guid: 605321e5d8f99024eaba48c65b46b86a, type: 3}

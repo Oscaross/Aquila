@@ -10,6 +10,7 @@ public class WorldState
     [Header("Core Save System")]
     public int Seed;
     public readonly IdAllocator IdAllocator = new();
+    public long TicksElapsed;
     
     [Header("Save Data")]
     public readonly ZoneState ZoneState = new();
