@@ -10,7 +10,7 @@ public class ForestZone : Zone<ForestZoneModel>
 {
     public override ZoneType Type => ZoneType.Forest;
 
-    private EntityStore<FellableTreeData> TreeData => GameSession.Current.State.ZoneState.FellableTrees;
+    private EntityStore<FellableTreeModel> TreeData => GameSession.Current.State.ZoneState.FellableTrees;
 
     private readonly List<FellableTree> treeInstances = new();
     private Legion legion;
@@ -35,7 +35,7 @@ public class ForestZone : Zone<ForestZoneModel>
             SpawnTree(t, context);
     }
 
-    private void SpawnTree(FellableTreeData tree, WorldContext context)
+    private void SpawnTree(FellableTreeModel tree, WorldContext context)
     {
         float worldX = tree.XPosPx / GlobalConstants.PixelsPerUnit;
         var instance = Instantiate(context.Balance.forestry.treePrefab,
@@ -43,7 +43,6 @@ public class ForestZone : Zone<ForestZoneModel>
                                    Quaternion.identity, transform);
         instance.Bind(tree, context);
         treeInstances.Add(instance);
-        context.Registry.Register(instance);
     }
 
     private void FixedUpdate()

@@ -3,8 +3,9 @@ using UnityEngine;
 
 public enum Profession
 {
-    Unemployed,
-    Farmer
+    Unemployed = 0,
+    Farmer = 1,
+    Lumberjack = 2
 }
 
 public static class ProfessionExtensions
@@ -19,6 +20,7 @@ public static class ProfessionExtensions
     {
         Profession.Unemployed => go.AddComponent<UnemployedBehaviour>(),
         Profession.Farmer => go.AddComponent<FarmerBehaviour>(),
+        Profession.Lumberjack => go.AddComponent<LumberjackBehaviour>(),
         _ => throw new ArgumentOutOfRangeException(nameof(p), p, null)
     };
 }

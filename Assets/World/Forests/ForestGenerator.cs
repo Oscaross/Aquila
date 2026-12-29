@@ -25,13 +25,13 @@ public static class ForestGenerator
     /// <param name="presets">The mix of different species desired i.e. 0.8 oak and 0.2 birch.</param>
     /// <param name="balance">Balancing constants such as tree width or minimum separation.</param>
     /// <returns>An array of generated tree position data ready for instantiating/saving.</returns>
-    public static FellableTreeData[] GenerateForest(ForestZoneModel forest, float fillChance,
+    public static FellableTreeModel[] GenerateForest(ForestZoneModel forest, float fillChance,
         TreeSpeciesTypeWeight[][] presets, ForestryBalance balance)
     {
         if (presets.Length == 0)
         {
             Debug.LogError("Attempted to generate a forest with no species presets!");
-            return Array.Empty<FellableTreeData>();
+            return Array.Empty<FellableTreeModel>();
         }
 
         var species = ContentRegistry.All<TreeSpecies>().ToList();
@@ -47,7 +47,7 @@ public static class ForestGenerator
             (widthPx - jitter - TreeWidthPx) / slotW +
             1); // the last tree must end inside the zone, this is how many available slots there are for trees in this zone
 
-        var trees = new List<FellableTreeData>();
+        var trees = new List<FellableTreeModel>();
         for (int i = 0; i < slots; i++)
         {
             int key = Pseudorandom.Combine(i, forest.Id); // the two things that determine each time if a tree did or didn't spawn here => zone ID and the slot we are looking at
@@ -60,7 +60,7 @@ public static class ForestGenerator
             string speciesKey = PickSpecies(species, type, key);
             if (speciesKey == null) continue;
             
-            trees.Add(new FellableTreeData(balance.treeMaxHealth, x, speciesKey, forest.Id));
+            trees.Add(new FellableTreeModel(balance.treeMaxHealth, x, speciesKey, forest.Id));
         }
 
         return trees.ToArray();

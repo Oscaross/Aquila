@@ -11,11 +11,6 @@ public class ProfessionDefinition : ScriptableObject
     [Tooltip("The profession this asset defines. Also used as the stable key in save files.")]
     public Profession typeFor;
 
-    [Header("Visuals")] 
-    public bool hasOverlay = true;
-    [Tooltip("Overrides the base controller's clips: work actions, and unemployed's own locomotion.")]
-    public RuntimeAnimatorController animations;
-
     [Header("Movement")]
     public float walkSpeed = 3f;
     public float runSpeed = 6f;

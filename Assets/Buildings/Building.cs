@@ -1,22 +1,16 @@
 using Newtonsoft.Json;
 using UnityEngine;
 
-public class Building : MonoBehaviour, IEntity<BuildingModel>, IFindable
+public class Building : EntityBehaviour<BuildingModel>
 {
-    public int Id => data.Id;
-    
     private BuildingType constraints;
     public BuildingType Constraints => constraints;
+    public RectInt FootprintInWorldSpace => new(Model.XMin, Model.YMin, constraints.width, constraints.height);
 
-    private BuildingModel data;
-
-    public void Bind(BuildingModel model, WorldContext ctx)
+    protected override void OnBind(WorldContext context)
     {
-        data = model;
-        constraints = model.Constraints;
+        constraints = Model.Constraints;
     }
-
-    public RectInt FootprintInWorldSpace => new(data.XMin, data.YMin, constraints.width, constraints.height);
 }
 
 public class BuildingModel : EntityData

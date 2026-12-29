@@ -22,6 +22,20 @@ public class BuildingManager : GameManagerComponent
         }
     }
 
+    public override void ResolveReferences(WorldContext context)
+    {
+        // Search for buildings with empty workspaces and assign to them
+        foreach (var b in buildings)
+        {
+            if (b.TryGetComponent(out SubjectWorkspace w))
+            {
+                buildingsWithWorkspaces.Add(w); // if the building is also a workspace then track the workspace separately and manage it
+                // this is a job building so it must be added to the job board
+                if (!w.IsCurrentlyWorked) legion.SubjectManager.RegisterJob(w);
+            }
+        }
+    }
+
     private void Awake()
     {
         legion = GetComponentInParent<Legion>();
@@ -34,16 +48,7 @@ public class BuildingManager : GameManagerComponent
             transform).GetComponent<Building>();
         
         buildings.Add(b);
-        
-        if (b.TryGetComponent(out SubjectWorkspace w))
-        {
-            buildingsWithWorkspaces.Add(w); // if the building is also a workspace then track the workspace separately and manage it
-            // this is a job building so it must be added to the job board
-            legion.SubjectManager.RegisterJob(w);
-        }
-        
         b.Bind(data, saveContext);
-        saveContext.Registry.Register(b);
     }
 
     public bool IsAreaOccupiedByBuilding(RectInt rectWorldSpace)

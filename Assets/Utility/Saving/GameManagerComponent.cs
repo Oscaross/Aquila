@@ -25,8 +25,6 @@ public abstract class GameManagerComponent : MonoBehaviour
     /// <param name="context">The save-wide context containing things like the registry, which contains the ID => Instance mappings for any IFindable entity.</param>
     public virtual void ResolveReferences(WorldContext context) {}
     
-    public virtual void Init(WorldState state, WorldContext ctx) {}
-
     /// <summary>
     /// Spawns an instance of the object that the data model stored in JSON defines, registering it with the registry, calling its Bind method and putting it into the world.
     /// </summary>
@@ -44,7 +42,6 @@ public abstract class GameManagerComponent : MonoBehaviour
     {
         TView view = Instantiate(prefab, position, Quaternion.identity, transform);
         view.Bind(record, context);
-        context.Registry.Register(view);
         return view;
     }
 }

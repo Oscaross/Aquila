@@ -2,12 +2,10 @@ using JetBrains.Annotations;
 using UnityEngine;
 
 [RequireComponent(typeof(Building))]
-public abstract class SubjectWorkspace : MonoBehaviour
+public abstract class SubjectWorkspace : EntityBehaviour<SubjectWorkspaceModel>
 {
     public Building Building => building;
     private Building building;
-
-    private Legion legion;
     
     public abstract Profession RequiredProfession { get; }
     public abstract RectInt WorkingBounds { get; }
@@ -19,7 +17,6 @@ public abstract class SubjectWorkspace : MonoBehaviour
     
     private void Awake()
     {
-        legion = GetComponentInParent<Legion>();
         building = GetComponent<Building>();
     }
 
@@ -64,4 +61,17 @@ public abstract class SubjectWorkspace : MonoBehaviour
         
         WorkerWhoWorksThis = null;
     }
+}
+
+public class SubjectWorkspaceModel : EntityData
+{
+    public SubjectWorkspaceModel(int subjectWorkerId)
+    {
+        SubjectWorkerId = subjectWorkerId;
+    }
+    
+    /// <summary>
+    /// The ID of the LegionSubject that is assigned to work on this workspace, -1 if none is assigned.
+    /// </summary>
+    public int SubjectWorkerId;
 }

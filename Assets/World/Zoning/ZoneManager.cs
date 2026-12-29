@@ -68,8 +68,6 @@ public class ZoneManager : GameManagerComponent
         Zone z = Instantiate(prefab, new Vector3(data.Bounds.xMin, data.Bounds.yMin, 0f), Quaternion.identity, transform);
         z.Bind(data, context);
         
-        context.Registry.Register(z);
-        
         z.gameObject.name = $"{z.Type.ToString()} @ [{z.Bounds.xMin},{z.Bounds.yMin}]";
         
         zoneInstances.Add(z);

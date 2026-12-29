@@ -63,14 +63,6 @@ public class WalkableGroundColliderGenerator : AssetPostprocessor
                 if (row < min) min = row;
                 if (row > max) max = row;
             }
-            
-            // loop covers cell.width columns => if drawn band doesn't reach both canvas edges, these columns stay -1
-            // for (int x = 0; x < file.width; x++)
-            //     if (heightmap[x] < 0)
-            //     {
-            //         args.context.LogImportError($"{args.importer.assetPath}: no path pixel in column {x}");
-            //         return;
-            //     }
 
             if (min == int.MaxValue || max == int.MinValue)
             {

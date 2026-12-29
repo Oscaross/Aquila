@@ -4,7 +4,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using UnityEngine;
 
-public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
+public class FellableTree : EntityBehaviour<FellableTreeModel>
 {
     [Tooltip("The leaves (i.e. to apply a shader to during the seasons).")]
     [SerializeField] private SpriteRenderer leaves;
@@ -16,10 +16,6 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
     [SerializeField] private SpriteRenderer sapling;
     [Tooltip("A mark that gets custom drawn for each tree to fit its sprite that appears/disappears when the player queues a tree for felling.")]
     [SerializeField] private SpriteRenderer fellMarker;
-
-    public int Id => data.Id;
-    
-    private FellableTreeData data;
 
     private int TicksPerGrowthPhase =>
         Ticks.FromSeconds(GameSession.Current.Context.Balance.forestry.secondsToFullyGrow / saplings.Length);
@@ -41,12 +37,9 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         shaker = GetComponentInChildren<Shaker>();
     }
 
-    public void Bind(FellableTreeData model, WorldContext save)
+    protected override void OnBind(WorldContext context)
     {
-        data = model;
-        
-        // i.e. a Birch tree species needs all the growth sprites for Birch trees
-        TreeSpeciesType speciesType = data.Species.type;
+        TreeSpeciesType speciesType = Model.Species.type;
         Sapling saplingModel;
         
         try
@@ -63,11 +56,11 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         
         ResolveSprites(); 
     }
-    
+
     // performance critical: ticks each second
     public void Refresh(long currentTick)
     {
-        int phase = Mathf.Clamp(Mathf.FloorToInt((float)(currentTick - data.PlantedAtTick) / TicksPerGrowthPhase), 0, saplings.Length);
+        int phase = Mathf.Clamp(Mathf.FloorToInt((float)(currentTick - Model.PlantedAtTick) / TicksPerGrowthPhase), 0, saplings.Length);
         if (phase == currentGrowthPhase) return; // nothing changed so prevent wasting work by resolving sprites
         
         currentGrowthPhase = phase;
@@ -80,14 +73,14 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
     /// </summary>
     public void MarkForFelling()
     {
-        data.IsMarkedForFelling = !data.IsMarkedForFelling;
+        Model.IsMarkedForFelling = !Model.IsMarkedForFelling;
         ResolveSprites();
         shaker.Shake();
     }
 
     private void ResolveSprites()
     {
-        var species = ContentRegistry.Get<TreeSpecies>(data.SpeciesID);
+        var species = ContentRegistry.Get<TreeSpecies>(Model.SpeciesID);
 
         if (species == null)
         {
@@ -107,7 +100,7 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
         }
         else
         {
-            SetPart(fellMarker, data.IsMarkedForFelling); // if the tree is marked, then toggle the marker, otherwise toggle it off
+            SetPart(fellMarker, Model.IsMarkedForFelling); // if the tree is marked, then toggle the marker, otherwise toggle it off
                 
             leaves.sprite = species.leaves;
             trunk.sprite = species.trunk;
@@ -166,12 +159,12 @@ public class FellableTree : MonoBehaviour, IEntity<FellableTreeData>, IFindable
     }
 }
 
-public class FellableTreeData : EntityData
+public class FellableTreeModel : EntityData
 {
     [JsonConstructor]
-    public FellableTreeData() {}
+    public FellableTreeModel() {}
     
-    public FellableTreeData(int maxHealth, int xPosPx, string speciesID, int zoneID)
+    public FellableTreeModel(int maxHealth, int xPosPx, string speciesID, int zoneID)
     {
         Health = maxHealth;
         XPosPx = xPosPx;

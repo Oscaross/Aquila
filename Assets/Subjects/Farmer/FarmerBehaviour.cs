@@ -7,7 +7,6 @@ using UnityEngine;
 
 public class FarmerBehaviour : ProfessionBehaviour
 {
-    [SerializeField] private float idleSeconds = 6f;
     [SerializeField] private SoundDefinition harvestAnimationSound;
 
     private void OnDisable()
@@ -27,11 +26,11 @@ public class FarmerBehaviour : ProfessionBehaviour
         
     }
 
-    private void IdleLoop() => IdleWithin(Workspace.WorkingBounds, idleSeconds, IdleLoop);
+    private void IdleLoop() => IdleWithin(Workspace.WorkingBounds, Definition.idleSeconds, IdleLoop);
 
     private void Harvest(float yield)
     {
         // AudioManager.Instance.PlayOneShot(harvestAnimationSound, transform.position);
-        Subject.Visuals.TriggerWorkAnimation();
+        // Subject.Visuals.TriggerWorkAnimation();
     }
 }

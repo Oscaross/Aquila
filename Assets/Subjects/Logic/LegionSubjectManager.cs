@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 /// <summary>
 /// Responsible for assigning workers to job sites when the demand presents itself.
@@ -21,13 +20,51 @@ public class LegionSubjectManager : GameManagerComponent
     [Header("READ-ONLY")]
     [SerializeField] private List<LegionSubject> subjects = new();
     private Queue<SubjectWorkspace> jobQueue = new();
+    
+    private WorldState save;
+    private WorldContext context;
 
-    public override void Restore(WorldState state, WorldContext context)
+    public override void Restore(WorldState state, WorldContext ctx)
     {
-        foreach (var subjectModel in state.NPCState.Subjects.Items)
-        {
-            subjects.Add(Spawn(subjectPrefab, subjectModel, new Vector3(subjectModel.XPos, subjectModel.YPos, 0f), context));
-        }
+        save = state;
+        context = ctx;
+    }
+
+    public override void ResolveReferences(WorldContext ctx)
+    {
+        foreach (var model in save.NPCState.Subjects.Items)
+            SpawnSubject(model);
+    }
+
+    public override void GenerateNewWorld(WorldState state)
+    {
+        int salt = Pseudorandom.SaltOf("subject-initial-spawn");
+        for (int i = 0; i < initialSubjectCount; i++)
+            state.NPCState.Subjects.Add(NewSubjectModel(Pseudorandom.HashRange(-10, 11, i, salt))); // this is the only point where we write to the save file the new subject at worldgen
+    }
+
+    private static LegionSubjectModel NewSubjectModel(float xPos) => new(xPos, 0, 1f);
+    
+
+    /// <summary>
+    /// Runtime recruitment: use to add a new subject to the player's Legion.
+    /// </summary>
+    /// <param name="xPos">The position to spawn the subject at.</param>
+    /// <returns>A reference to the newly spawned subject.</returns>
+    public LegionSubject Recruit(float xPos)
+    {
+        var model = save.NPCState.Subjects.Add(NewSubjectModel(xPos));
+        var subject = SpawnSubject(model);
+        MatchUnemployedToJob();
+        return subject;
+    }
+    
+    // Instantiates a subject from a data model and registers it with the manager.
+    private LegionSubject SpawnSubject(LegionSubjectModel model)
+    {
+        var s = Spawn(subjectPrefab, model, new Vector3(model.XPos, 0f), context);
+        subjects.Add(s);
+        return s;
     }
 
     private void OnValidate()
@@ -72,19 +109,13 @@ public class LegionSubjectManager : GameManagerComponent
         Debug.Log("Enqueuing a new job.");
         MatchUnemployedToJob();
     }
-
-    /// <summary>
-    /// Adds a new subject to the legion and triggers a search for a vacancy for them.
-    /// </summary>
-    public void CreateNewSubject(float xPos, float yPos)
+    
+    private LegionSubjectModel CreateNewSubject(float xPos)
     {
-        var data = new LegionSubjectModel(xPos, yPos, 0, 1f);
-        
+        var data = new LegionSubjectModel(xPos, 0, 1f);
         GameSession.Current.State.NPCState.Subjects.Add(data);
-        var subject = Spawn(subjectPrefab, data, new Vector3(xPos, yPos, 0f), GameSession.Current.Context);
-        subjects.Add(subject);
-        
-        subject.MakeUnemployed(); // all subjects when they are first created start as unemployed
+
+        return data;
     }
     
     [ContextMenu("Force Employment Check")]

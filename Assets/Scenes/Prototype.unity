@@ -1441,7 +1441,7 @@ GameObject:
   - component: {fileID: 564239049}
   - component: {fileID: 564239050}
   m_Layer: 0
-  m_Name: MainLegion
+  m_Name: Legion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

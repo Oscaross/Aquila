@@ -1,18 +1,13 @@
 using UnityEngine;
 using System;
 
+/// <summary>
+/// 
+/// </summary>
+
 public abstract class ProfessionBehaviour : MonoBehaviour
 {
-    private Gait gait;
-    protected Gait Gait
-    {
-        get => gait;
-        private set
-        {
-            gait = value;
-            // Subject.Visuals.RefreshAnimations(gait);
-        }
-    }
+    public ProfessionDefinition Definition;
     
     protected Pathfinder Pathfinder
     {
@@ -75,20 +70,16 @@ public abstract class ProfessionBehaviour : MonoBehaviour
         if (workspace == null)
         {
             // TODO: For now this'll just walk everyone back to the center. We soon want to get the idle loop mechanism working here too
-            Gait = Gait.Walk;
-            // Pathfinder.PathfindTo(Legion.ZoneManager.GetLegionBounds().center, ProfessionDefinition.walkSpeed);
+            Pathfinder.PathfindTo(Legion.ZoneManager.GetLegionBounds().center, ProfessionDefinition.walkSpeed);
         }
         else
         {
             // Below gets us around the issue of a workspace thinking it has a worker before the worker is physically at it yet
-            Gait = Gait.Run;
-            
             Pathfinder.PathfindTo(Workspace.WorkingBounds.center, ProfessionDefinition.runSpeed, () =>
             {
                 // Once we reach the job, officially assign the worker
                 workspace.AssignWorker(Subject);
                 OnWorkspaceReached();
-                Gait = Gait.Idle;
             });
         }
     }
@@ -113,11 +104,9 @@ public abstract class ProfessionBehaviour : MonoBehaviour
         Vector2 point = new Vector2(
             UnityEngine.Random.Range(area.min.x, area.max.x),
             transform.position.y);
-
-        Gait = Gait.Walk;
+        
         Pathfinder.PathfindTo(point, ProfessionDefinition.walkSpeed, () =>
         {
-            Gait = Gait.Idle;
             Delay.WaitThen(this, idleSeconds, onFinished);
         });
     }
