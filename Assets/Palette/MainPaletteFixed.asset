@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a82ec7c1fd9cd14daafe62a2636b906, type: 3}
   m_Name: MainPaletteFixed
   m_EditorClassIdentifier: 
-  stepsBetweenColours: 2
+  stepsBetweenColours: 4
   blocks:
   - temperature: 0
     gpl: {fileID: 4900000, guid: 63b054e781331d04a84bda5a43a864e6, type: 3}
@@ -22,36 +22,38 @@ MonoBehaviour:
     gpl: {fileID: 4900000, guid: 52f2e3fe5a13761408e0f7a69caa53dd, type: 3}
   ramps:
   - name: CoolGrey
-    count: 7
+    count: 13
   - name: Teal
     count: 8
   - name: DarkBlue
     count: 8
   - name: ForestGreen
     count: 9
+  - name: Pine
+    count: 9
   - name: MossGreen
     count: 8
   - name: OrangeBrown
-    count: 9
+    count: 10
   - name: BlueStone
     count: 9
   - name: Wood
     count: 9
   - name: WarmStone
-    count: 8
+    count: 11
   - name: Darkness
     count: 4
   - name: Earth
-    count: 8
+    count: 10
   - name: Red
     count: 9
   - name: Gold
-    count: 8
+    count: 10
   - name: River
     count: 9
   - name: Purple
     count: 7
   - name: Orange
-    count: 7
+    count: 9
   - name: Yellow
-    count: 6
+    count: 13

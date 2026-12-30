@@ -1,5 +1,11 @@
 GIMP Palette
 #
+ 10  12  17	Untitled
+ 18  20  27	Untitled
+ 26  30  39	Untitled
+ 37  41  50	Untitled
+ 51  54  68	Untitled
+ 74  76  93	Untitled
 107 102 122	Untitled
 136 128 147	Untitled
 155 145 162	Untitled
@@ -32,6 +38,15 @@ GIMP Palette
 152 142  44	Untitled
 181 162  61	Untitled
 206 179  68	Untitled
+ 10  21  17	Untitled
+ 17  32  25	Untitled
+ 23  43  33	Untitled
+ 24  53  37	Untitled
+ 22  61  39	Untitled
+ 20  78  41	Untitled
+ 23  94  45	Untitled
+ 27 113  52	Untitled
+ 32 134  66	Untitled
  19  18   7	Untitled
  45  40  18	Untitled
  69  60  28	Untitled
@@ -43,6 +58,7 @@ GIMP Palette
  19  16  13	Untitled
  34  25  19	Untitled
  50  36  26	Untitled
+ 66  46  34	Untitled
  84  56  40	Untitled
 124  76  49	Untitled
 160  96  58	Untitled
@@ -67,6 +83,9 @@ GIMP Palette
 170 127  83	Untitled
 195 150 104	Untitled
 212 167 122	Untitled
+ 15  14  11	Untitled
+ 28  26  20	Untitled
+ 47  42  33	Untitled
  71  64  50	Untitled
 103  92  76	Untitled
 137 123 102	Untitled
@@ -79,6 +98,8 @@ GIMP Palette
  30  27  34	Untitled
  42  35  42	Untitled
  52  45  49	Untitled
+ 22  11   8	Untitled
+ 44  22  14	Untitled
  62  41  28	Untitled
 110  70  45	Untitled
 141  88  54	Untitled
@@ -96,6 +117,8 @@ GIMP Palette
 209  76  35	Untitled
 226  98  44	Untitled
 252 118  61	Untitled
+ 16  12   6	Untitled
+ 33  26  11	Untitled
  54  42  20	Untitled
  74  56  24	Untitled
  99  72  27	Untitled
@@ -120,6 +143,8 @@ GIMP Palette
 116  72  91	Untitled
 147  93 108	Untitled
 172 112 125	Untitled
+ 23   8   4	Untitled
+ 53  14   3	Untitled
  93  33   5	Untitled
 125  48   8	Untitled
 148  57   8	Untitled
@@ -127,6 +152,13 @@ GIMP Palette
 230 112  10	Untitled
 254 145  36	Untitled
 254 161  83	Untitled
+ 16  11   4	Untitled
+ 28  21   8	Untitled
+ 44  32  10	Untitled
+ 63  45  13	Untitled
+ 92  64  14	Untitled
+134  92  17	Untitled
+191 125  12	Untitled
 255 175  76	Untitled
 255 197 133	Untitled
 255 207 154	Untitled

@@ -1771,8 +1771,8 @@ MonoBehaviour:
   alphaSteps: 8
   indexLut: {fileID: 11700000, guid: 777e625c346900a4a81c0e9ae75dcd5b, type: 2}
   rampTexture: {fileID: 2800000, guid: 6424b58fae46dff4784954fc6b81d22b, type: 2}
-  maxRampLength: 41
-  rampCount: 17
+  maxRampLength: 61
+  rampCount: 18
   blockCount: 3
 --- !u!1 &673642394
 GameObject:

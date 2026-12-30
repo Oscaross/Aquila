@@ -134,7 +134,7 @@ ScriptedImporter:
       x: 4
       y: 4
       width: 16
-      height: 9
+      height: 11
     spriteID: 71dbb00e30ab0124097a40c606a34e1a
     spriteBone: []
     spriteOutline: []
@@ -160,7 +160,7 @@ ScriptedImporter:
         x: 0
         y: 0
         width: 16
-        height: 9
+        height: 11
       spriteId: 71dbb00e30ab0124097a40c606a34e1a
     linkedCells: []
     parentIndex: -1
@@ -180,5 +180,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 16, y: 9}
+  canvasSize: {x: 16, y: 11}
   previousTextureSize: {x: 32, y: 32}
