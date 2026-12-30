@@ -28,7 +28,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             ""id"": ""82104c94-74ba-4482-a9b7-205bee0eaa30"",
             ""actions"": [
                 {
-                    ""name"": ""PlaceBuilding"",
+                    ""name"": ""Interact"",
                     ""type"": ""Button"",
                     ""id"": ""ec4cffd6-af01-4ce9-9f9d-bbfce708aa30"",
                     ""expectedControlType"": """",
@@ -72,7 +72,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""PlaceBuilding"",
+                    ""action"": ""Interact"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -141,15 +141,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
-                },
-                {
-                    ""name"": ""HighlightObject"",
-                    ""type"": ""Button"",
-                    ""id"": ""31e3a713-0552-4bf9-b898-7c4286bfe1c4"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -207,17 +198,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""937465a9-5e9e-4d6e-91af-00c761ce55bd"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""HighlightObject"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -226,7 +206,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
 }");
         // Building
         m_Building = asset.FindActionMap("Building", throwIfNotFound: true);
-        m_Building_PlaceBuilding = m_Building.FindAction("PlaceBuilding", throwIfNotFound: true);
+        m_Building_Interact = m_Building.FindAction("Interact", throwIfNotFound: true);
         m_Building_CycleHologramUp = m_Building.FindAction("CycleHologramUp", throwIfNotFound: true);
         m_Building_CycleHologramDown = m_Building.FindAction("CycleHologramDown", throwIfNotFound: true);
         m_Building_MoveHologram = m_Building.FindAction("MoveHologram", throwIfNotFound: true);
@@ -235,7 +215,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         m_Gameplay_Sprint = m_Gameplay.FindAction("Sprint", throwIfNotFound: true);
         m_Gameplay_ToggleBuildMode = m_Gameplay.FindAction("ToggleBuildMode", throwIfNotFound: true);
         m_Gameplay_Move = m_Gameplay.FindAction("Move", throwIfNotFound: true);
-        m_Gameplay_HighlightObject = m_Gameplay.FindAction("HighlightObject", throwIfNotFound: true);
     }
 
     ~@Controls()
@@ -303,7 +282,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     // Building
     private readonly InputActionMap m_Building;
     private List<IBuildingActions> m_BuildingActionsCallbackInterfaces = new List<IBuildingActions>();
-    private readonly InputAction m_Building_PlaceBuilding;
+    private readonly InputAction m_Building_Interact;
     private readonly InputAction m_Building_CycleHologramUp;
     private readonly InputAction m_Building_CycleHologramDown;
     private readonly InputAction m_Building_MoveHologram;
@@ -311,7 +290,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     {
         private @Controls m_Wrapper;
         public BuildingActions(@Controls wrapper) { m_Wrapper = wrapper; }
-        public InputAction @PlaceBuilding => m_Wrapper.m_Building_PlaceBuilding;
+        public InputAction @Interact => m_Wrapper.m_Building_Interact;
         public InputAction @CycleHologramUp => m_Wrapper.m_Building_CycleHologramUp;
         public InputAction @CycleHologramDown => m_Wrapper.m_Building_CycleHologramDown;
         public InputAction @MoveHologram => m_Wrapper.m_Building_MoveHologram;
@@ -324,9 +303,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_BuildingActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_BuildingActionsCallbackInterfaces.Add(instance);
-            @PlaceBuilding.started += instance.OnPlaceBuilding;
-            @PlaceBuilding.performed += instance.OnPlaceBuilding;
-            @PlaceBuilding.canceled += instance.OnPlaceBuilding;
+            @Interact.started += instance.OnInteract;
+            @Interact.performed += instance.OnInteract;
+            @Interact.canceled += instance.OnInteract;
             @CycleHologramUp.started += instance.OnCycleHologramUp;
             @CycleHologramUp.performed += instance.OnCycleHologramUp;
             @CycleHologramUp.canceled += instance.OnCycleHologramUp;
@@ -340,9 +319,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
 
         private void UnregisterCallbacks(IBuildingActions instance)
         {
-            @PlaceBuilding.started -= instance.OnPlaceBuilding;
-            @PlaceBuilding.performed -= instance.OnPlaceBuilding;
-            @PlaceBuilding.canceled -= instance.OnPlaceBuilding;
+            @Interact.started -= instance.OnInteract;
+            @Interact.performed -= instance.OnInteract;
+            @Interact.canceled -= instance.OnInteract;
             @CycleHologramUp.started -= instance.OnCycleHologramUp;
             @CycleHologramUp.performed -= instance.OnCycleHologramUp;
             @CycleHologramUp.canceled -= instance.OnCycleHologramUp;
@@ -376,7 +355,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Sprint;
     private readonly InputAction m_Gameplay_ToggleBuildMode;
     private readonly InputAction m_Gameplay_Move;
-    private readonly InputAction m_Gameplay_HighlightObject;
     public struct GameplayActions
     {
         private @Controls m_Wrapper;
@@ -384,7 +362,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         public InputAction @Sprint => m_Wrapper.m_Gameplay_Sprint;
         public InputAction @ToggleBuildMode => m_Wrapper.m_Gameplay_ToggleBuildMode;
         public InputAction @Move => m_Wrapper.m_Gameplay_Move;
-        public InputAction @HighlightObject => m_Wrapper.m_Gameplay_HighlightObject;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -403,9 +380,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Move.started += instance.OnMove;
             @Move.performed += instance.OnMove;
             @Move.canceled += instance.OnMove;
-            @HighlightObject.started += instance.OnHighlightObject;
-            @HighlightObject.performed += instance.OnHighlightObject;
-            @HighlightObject.canceled += instance.OnHighlightObject;
         }
 
         private void UnregisterCallbacks(IGameplayActions instance)
@@ -419,9 +393,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Move.started -= instance.OnMove;
             @Move.performed -= instance.OnMove;
             @Move.canceled -= instance.OnMove;
-            @HighlightObject.started -= instance.OnHighlightObject;
-            @HighlightObject.performed -= instance.OnHighlightObject;
-            @HighlightObject.canceled -= instance.OnHighlightObject;
         }
 
         public void RemoveCallbacks(IGameplayActions instance)
@@ -441,7 +412,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     public GameplayActions @Gameplay => new GameplayActions(this);
     public interface IBuildingActions
     {
-        void OnPlaceBuilding(InputAction.CallbackContext context);
+        void OnInteract(InputAction.CallbackContext context);
         void OnCycleHologramUp(InputAction.CallbackContext context);
         void OnCycleHologramDown(InputAction.CallbackContext context);
         void OnMoveHologram(InputAction.CallbackContext context);
@@ -451,6 +422,5 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         void OnSprint(InputAction.CallbackContext context);
         void OnToggleBuildMode(InputAction.CallbackContext context);
         void OnMove(InputAction.CallbackContext context);
-        void OnHighlightObject(InputAction.CallbackContext context);
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -92,7 +91,7 @@ public class BuildingModeManager : MonoBehaviour
         
         toggleBuildMode = gameplayInputMap.FindAction("ToggleBuildMode", true);
         pointer = buildingInputMap.FindAction("MoveHologram", true);
-        placeBuilding = buildingInputMap.FindAction("PlaceBuilding", true);
+        placeBuilding = buildingInputMap.FindAction("Interact", true);
         cycleHologramUp = buildingInputMap.FindAction("CycleHologramUp", true);
         cycleHologramDown = buildingInputMap.FindAction("CycleHologramDown", true);
     }
@@ -117,9 +116,11 @@ public class BuildingModeManager : MonoBehaviour
     private void ToggleBuildMode(InputAction.CallbackContext _)
     {
         if (isBuildingMode) buildingInputMap.Disable();
-        else  buildingInputMap.Enable();
+        else buildingInputMap.Enable();
         
         isBuildingMode = !isBuildingMode;
+        Debug.Log(isBuildingMode ? "Building mode enabled." : "Building mode disabled.");
+        
         if (isBuildingMode) hologramDirty = true;
 
         if (!isBuildingMode && activeHologram != null) activeHologram.SetActive(false); // deactivate old holograms when we exit build mode

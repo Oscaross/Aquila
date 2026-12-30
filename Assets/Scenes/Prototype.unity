@@ -928,9 +928,9 @@ GameObject:
   m_Component:
   - component: {fileID: 503026732}
   - component: {fileID: 503026736}
+  - component: {fileID: 503026739}
   - component: {fileID: 503026737}
   - component: {fileID: 503026738}
-  - component: {fileID: 503026739}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -1059,10 +1059,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 503026729}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4953d1cfc42399a42ac5538d8020a68f, type: 3}
+  m_Script: {fileID: 11500000, guid: 0cd313aba91745c468b9a452cb10d861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  markTree: {fileID: -7661766538985064357, guid: bd8122e1ff37ee142b70a0f045ba6724, type: 3}
+  interact: {fileID: -121652931068202942, guid: bd8122e1ff37ee142b70a0f045ba6724, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,7 +6,7 @@
             "id": "82104c94-74ba-4482-a9b7-205bee0eaa30",
             "actions": [
                 {
-                    "name": "PlaceBuilding",
+                    "name": "Interact",
                     "type": "Button",
                     "id": "ec4cffd6-af01-4ce9-9f9d-bbfce708aa30",
                     "expectedControlType": "",
@@ -50,7 +50,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "PlaceBuilding",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -119,15 +119,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
-                },
-                {
-                    "name": "HighlightObject",
-                    "type": "Button",
-                    "id": "31e3a713-0552-4bf9-b898-7c4286bfe1c4",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -185,17 +176,6 @@
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
-                },
-                {
-                    "name": "",
-                    "id": "937465a9-5e9e-4d6e-91af-00c761ce55bd",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "HighlightObject",
-                    "isComposite": false,
-                    "isPartOfComposite": false
                 }
             ]
         }

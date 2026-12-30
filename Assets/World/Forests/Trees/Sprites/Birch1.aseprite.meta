@@ -146,7 +146,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 359}
   - name: Leaves
     originalName: 
-    pivot: {x: -0.019607846, y: -0.703125}
+    pivot: {x: 0, y: -0.6953125}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -154,7 +154,7 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 223
-      width: 153
+      width: 156
       height: 128
     spriteID: 2d1ba03a2501da949a05fe4271146901
     spriteBone: []
@@ -238,9 +238,9 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 3
-        y: 90
-        width: 153
+        x: 0
+        y: 89
+        width: 156
         height: 128
       spriteId: 2d1ba03a2501da949a05fe4271146901
     linkedCells: []

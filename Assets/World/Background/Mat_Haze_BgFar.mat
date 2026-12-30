@@ -36,7 +36,7 @@ Material:
     - _HazeSteps: 20
     - _HighlightKeep: 0.25
     - _HorizonY: 0
-    - _LayerDepth: 0.5
+    - _LayerDepth: 0.397
     - _LayerHaze: 0.25
     - _LightAtDay: 0.9
     - _LightAtNight: 0.014

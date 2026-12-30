@@ -76,8 +76,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.0009795614
-      value: 0.3995285
+      time: 0.0052574687
+      value: 0.29653168
       inSlope: 0
       outSlope: 0
       tangentMode: 136
@@ -85,19 +85,19 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.23061714
-      value: 0.533185
-      inSlope: 1.5070032
-      outSlope: 1.5070032
+      time: 0.19942817
+      value: 0.32755756
+      inSlope: 0.44595715
+      outSlope: 0.44595715
       tangentMode: 136
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.3053786
-      value: 0.86121124
-      inSlope: 1.7258781
-      outSlope: 1.7258781
+      time: 0.28354326
+      value: 0.99991363
+      inSlope: 0
+      outSlope: 0
       tangentMode: 136
       weightedMode: 0
       inWeight: 0.33333334
@@ -112,26 +112,26 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.69856983
-      value: 0.8538497
-      inSlope: -1.7568301
-      outSlope: -1.7568301
+      time: 0.7200847
+      value: 1.0019209
+      inSlope: 0
+      outSlope: 0
       tangentMode: 136
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.7586705
-      value: 0.54367185
-      inSlope: -1.4854423
-      outSlope: -1.4854423
+      time: 0.80545396
+      value: 0.33535886
+      inSlope: -0.48847356
+      outSlope: -0.48847356
       tangentMode: 136
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 1.0049744
-      value: 0.39870346
+      time: 1.0003052
+      value: 0.30113876
       inSlope: 0
       outSlope: 0
       tangentMode: 136
