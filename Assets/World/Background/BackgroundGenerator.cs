@@ -11,6 +11,7 @@ public class BackgroundGenerator : MonoBehaviour
     private static readonly int EpicBackgroundSalt = Pseudorandom.SaltOf("ground-salt");
     
     [SerializeField] private GameObject[] epicBackgrounds;
+    [SerializeField] private Material epicBackgroundHaze;
 
     /// <summary>
     /// Chooses the epic background for this level.
@@ -36,6 +37,7 @@ public class BackgroundGenerator : MonoBehaviour
         
         sr.sortingLayerName = "Background";
         sr.sortingOrder = epicBackgroundLayer;
+        sr.material = epicBackgroundHaze;
 
         bg.name = "EpicBackground";
     }

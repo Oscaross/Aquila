@@ -593,7 +593,7 @@ MonoBehaviour:
     low: {r: 0.080405794, g: 0.083599105, b: 0.08679241, a: 0}
   zenith: {r: 0.02352941, g: 0.02352941, b: 0.027450979, a: 1}
   horizon: {r: 0, g: 0, b: 0, a: 0}
-  light: {r: 0.11372548, g: 0.10588235, b: 0.13333334, a: 1}
+  lightColour: {r: 0, g: 0, b: 0, a: 0}
   haze: {r: 0.02352941, g: 0.02352941, b: 0.027450979, a: 0.5}
   globalLightTemperature: 0
   currentTwilightStrength: 0
@@ -2810,6 +2810,7 @@ MonoBehaviour:
   closeBackgroundLayer: -25
   epicBackgrounds:
   - {fileID: -2253911629886400664, guid: 261ba39f3599e2e42a70684caa8991b0, type: 3}
+  epicBackgroundHaze: {fileID: 2100000, guid: 514dabc437dbd4263b76f79b28df7ff9, type: 2}
 --- !u!1 &2127830479
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class SkyController : MonoBehaviour
@@ -21,7 +22,7 @@ public class SkyController : MonoBehaviour
     [Header("Runtime - FOR INSPECTION ONLY")]
     [SerializeField] private Color zenith;
     [SerializeField] private Color horizon;
-    [SerializeField] private Color light;
+    [SerializeField] private Color lightColour;
     [SerializeField] private Color haze;
     [SerializeField] private LightTemperature globalLightTemperature;
     [Tooltip("How spectacular the sunrise/sunset is. Deterministic by the seed and day counter, set for each sunrise/sunset separately. " +
@@ -33,7 +34,7 @@ public class SkyController : MonoBehaviour
     
     public Color Zenith { get => zenith; private set => zenith = value; }
     public Color Horizon { get => horizon; private set => horizon = value; }
-    public Color Light { get => light; private set => light = value; }
+    public Color Light { get => lightColour; private set => lightColour = value; }
     public Color Haze { get => haze; private set => haze = value; }
 
     public float GetCurrentLightSourceLevel(float t) => illumination.lightSourceIntensity.Evaluate(t);
@@ -97,7 +98,7 @@ public class SkyController : MonoBehaviour
     private void UpdateIllumination(float t)
     {
         zenith = illumination.zenithColour.Evaluate(t);
-        light = illumination.lightColour.Evaluate(t);
+        lightColour = illumination.lightColour.Evaluate(t);
     }
 
     /// <summary>

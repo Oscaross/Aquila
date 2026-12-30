@@ -46,7 +46,7 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>
         {
             saplingModel = ContentRegistry.All<Sapling>().First(s => s.treeSpecies == speciesType);
         }
-        catch (InvalidOperationException _)
+        catch (InvalidOperationException)
         {
             Debug.LogError("No sapling model exists for the tree species type " + speciesType + ". Create one with a growth phase (3 total at the time of writing) and register under a 'Sapling' ScriptableObject. Make sure the existing Sapling object has the right species under Tree Species.");
             return;

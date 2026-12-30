@@ -11,7 +11,7 @@ using UnityEngine;
 
 public class WalkableGroundColliderGenerator : AssetPostprocessor
 { 
-    private const float WalkPivot = 0.65f; // the fraction up between the [min, max] pixel in the collider layer that entities walking along this layer are positioned at
+    private const float WalkPivot = 0.55f; // the fraction up between the [min, max] pixel in the collider layer that entities walking along this layer are positioned at
     private const int SensibleThicknessWorldUnits = 4;
     
     public override uint GetVersion() => 2; // change when this logic is changed so existing colliders auto-refresh

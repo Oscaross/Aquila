@@ -13,8 +13,6 @@ public class LegionSubject : EntityBehaviour<LegionSubjectModel>
         transform.position = new Vector3(Model.XPos, legion.GetYPosAt(Model.XPos), 0f);
     }
     
-    
-
     public bool IsEmployed => currentWorkspace != null;
 
     private Legion legion;
