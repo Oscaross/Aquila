@@ -4,7 +4,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using UnityEngine;
 
-public class FellableTree : EntityBehaviour<FellableTreeModel>
+public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
 {
     [Tooltip("The leaves (i.e. to apply a shader to during the seasons).")]
     [SerializeField] private SpriteRenderer leaves;
@@ -71,18 +71,23 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>
     /// If unmarked, adds the tree to the lumberjack work queue. If marked, removes it.
     /// If a lumberjack was already working on it, or some damage has been done, the tree remains partially damaged and the lumberjack will stop targetting the tree immediately.
     /// </summary>
-    public void MarkForFelling()
+    private void MarkForFelling()
     {
         Model.IsMarkedForFelling = !Model.IsMarkedForFelling;
         ResolveSprites();
         shaker.Shake();
     }
+    
+    public bool CanInteract => !Model.HasBeenFelled;
+    public float HoldSeconds => 0f;
+    public void Interact() => MarkForFelling();
+
 
     private void ResolveSprites()
     {
         var species = ContentRegistry.Get<TreeSpecies>(Model.SpeciesID);
 
-        if (species == null)
+        if (!species)
         {
             Debug.LogError("FellableTree has no species object so it does not know how to render itself!", this);
             return;

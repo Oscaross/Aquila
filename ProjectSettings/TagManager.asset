@@ -41,6 +41,12 @@ TagManager:
   - name: Skybox
     uniqueID: 2419635639
     locked: 0
+  - name: River
+    uniqueID: 412956911
+    locked: 0
+  - name: RiverWater
+    uniqueID: 208194957
+    locked: 0
   - name: Background
     uniqueID: 1975874615
     locked: 0
@@ -49,12 +55,6 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: River
-    uniqueID: 412956911
-    locked: 0
-  - name: RiverWater
-    uniqueID: 208194957
     locked: 0
   - name: Ground
     uniqueID: 1918701523
