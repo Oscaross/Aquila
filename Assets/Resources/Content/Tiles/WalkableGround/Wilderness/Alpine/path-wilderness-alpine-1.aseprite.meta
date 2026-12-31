@@ -1,0 +1,772 @@
+fileFormatVersion: 2
+guid: b4d559cff59254741d4d68194f123464
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 1
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 0
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 16
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  previousAsepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 6
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 0
+    addSortingGroup: 0
+    addShadowCasters: 0
+  asepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 6
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 0
+    addSortingGroup: 0
+    addShadowCasters: 0
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 639239845077225006
+  textureAssetName: 
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  animatedSpriteImportData:
+  - name: Behind
+    originalName: 
+    pivot: {x: -0.28070176, y: -2.777778}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 268
+      y: 253
+      width: 114
+      height: 18
+    spriteID: 6c558689428c397bfff5820a279b5c1d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 268, y: 253}
+  - name: Path
+    originalName: 
+    pivot: {x: 0, y: -2.2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 337
+      width: 256
+      height: 15
+    spriteID: af20484cba9d4b2f1f14258e21ea2317
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 337}
+  - name: Front
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 256
+      height: 36
+    spriteID: dea66346f01ac668a604954d510f9741
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+  - name: Behind
+    originalName: 
+    pivot: {x: 0, y: -1.9565217}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 222
+      width: 256
+      height: 23
+    spriteID: 94b89c52ca4766ae460d9f4733639ad9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 222}
+  - name: Path
+    originalName: 
+    pivot: {x: 0, y: -2.2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 360
+      width: 256
+      height: 15
+    spriteID: 960ab0e6400da0263ba7e7a678d1d724
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 360}
+  - name: Front
+    originalName: 
+    pivot: {x: 0, y: -0.1764706}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 180
+      width: 256
+      height: 34
+    spriteID: f43f35dbe9ae12ff67c6a4a7159aba7d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 180}
+  - name: Behind
+    originalName: 
+    pivot: {x: 0, y: -2.25}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 253
+      width: 256
+      height: 20
+    spriteID: 20e9cc71e4da69e2b68ef9451a7e0b4a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 253}
+  - name: Front
+    originalName: 
+    pivot: {x: 0, y: -0.1388889}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 48
+      width: 256
+      height: 36
+    spriteID: 61f1c673297e975323424f30954b9d80
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 48}
+  - name: Behind
+    originalName: 
+    pivot: {x: 0, y: -2.25}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 281
+      width: 256
+      height: 20
+    spriteID: 76b5fe2ced44eff1824df9f690b76c49
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 281}
+  - name: Front
+    originalName: 
+    pivot: {x: 0, y: -0.1388889}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 92
+      width: 256
+      height: 36
+    spriteID: 537ddfb9ac4fbfd84d6c77572767ca94
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 92}
+  - name: Behind
+    originalName: 
+    pivot: {x: 0, y: -2.25}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 309
+      width: 256
+      height: 20
+    spriteID: 2a0c52873b777bb915716805a0e9497c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 309}
+  - name: Flowers Behind
+    originalName: 
+    pivot: {x: -7.5833335, y: -5.75}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 458
+      y: 337
+      width: 24
+      height: 8
+    spriteID: fffe3fe417dbe9adf9688bc0e0fbaa3b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 458, y: 337}
+  - name: Front
+    originalName: 
+    pivot: {x: 0, y: -0.1388889}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 136
+      width: 256
+      height: 36
+    spriteID: f59ef06c1748f81aa824161d7cac701f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 136}
+  - name: Flowers Front
+    originalName: 
+    pivot: {x: -0.31318682, y: -1}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 268
+      y: 337
+      width: 182
+      height: 15
+    spriteID: 73cdc06edd6dfe92749a837e85a6c225
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 268, y: 337}
+  spriteSheetImportData: []
+  asepriteLayers:
+  - layerIndex: 0
+    guid: 746819470
+    name: Constant
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 1
+    guid: 1771907197
+    name: Behind
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Behind
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 32
+        y: 50
+        width: 114
+        height: 18
+      spriteId: 6c558689428c397bfff5820a279b5c1d
+    linkedCells: []
+    parentIndex: 0
+  - layerIndex: 2
+    guid: 1119062300
+    name: Path
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Path
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 33
+        width: 256
+        height: 15
+      spriteId: af20484cba9d4b2f1f14258e21ea2317
+    linkedCells: []
+    parentIndex: 0
+  - layerIndex: 3
+    guid: 1850601078
+    name: Front
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Front
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 256
+        height: 36
+      spriteId: dea66346f01ac668a604954d510f9741
+    linkedCells: []
+    parentIndex: 0
+  - layerIndex: 4
+    guid: -1623770901
+    name: Winter
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 5
+    guid: 126231364
+    name: Behind
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Behind
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 45
+        width: 256
+        height: 23
+      spriteId: 94b89c52ca4766ae460d9f4733639ad9
+    linkedCells: []
+    parentIndex: 4
+  - layerIndex: 6
+    guid: 1022303557
+    name: Path
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Path
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 33
+        width: 256
+        height: 15
+      spriteId: 960ab0e6400da0263ba7e7a678d1d724
+    linkedCells: []
+    parentIndex: 4
+  - layerIndex: 7
+    guid: 264510877
+    name: Front
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Front
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 6
+        width: 256
+        height: 34
+      spriteId: f43f35dbe9ae12ff67c6a4a7159aba7d
+    linkedCells: []
+    parentIndex: 4
+  - layerIndex: 8
+    guid: 689803892
+    name: Autumn
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 9
+    guid: -32091931
+    name: Behind
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Behind
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 45
+        width: 256
+        height: 20
+      spriteId: 20e9cc71e4da69e2b68ef9451a7e0b4a
+    linkedCells: []
+    parentIndex: 8
+  - layerIndex: 10
+    guid: 1902846140
+    name: Front
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Front
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 5
+        width: 256
+        height: 36
+      spriteId: 61f1c673297e975323424f30954b9d80
+    linkedCells: []
+    parentIndex: 8
+  - layerIndex: 11
+    guid: -1474147607
+    name: Summer
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 12
+    guid: 355950000
+    name: Behind
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Behind
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 45
+        width: 256
+        height: 20
+      spriteId: 76b5fe2ced44eff1824df9f690b76c49
+    linkedCells: []
+    parentIndex: 11
+  - layerIndex: 13
+    guid: -765943513
+    name: Front
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Front
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 5
+        width: 256
+        height: 36
+      spriteId: 537ddfb9ac4fbfd84d6c77572767ca94
+    linkedCells: []
+    parentIndex: 11
+  - layerIndex: 14
+    guid: 825890865
+    name: Spring
+    layerFlags: 3
+    layerType: 1
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 15
+    guid: 1915300264
+    name: Behind
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Behind
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 45
+        width: 256
+        height: 20
+      spriteId: 2a0c52873b777bb915716805a0e9497c
+    linkedCells: []
+    parentIndex: 14
+  - layerIndex: 16
+    guid: -1553926364
+    name: Flowers Behind
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Flowers Behind
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 182
+        y: 46
+        width: 24
+        height: 8
+      spriteId: fffe3fe417dbe9adf9688bc0e0fbaa3b
+    linkedCells: []
+    parentIndex: 14
+  - layerIndex: 17
+    guid: 2131766359
+    name: Front
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Front
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 5
+        width: 256
+        height: 36
+      spriteId: f59ef06c1748f81aa824161d7cac701f
+    linkedCells: []
+    parentIndex: 14
+  - layerIndex: 18
+    guid: -1786239123
+    name: Flowers Front
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Flowers Front
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 57
+        y: 15
+        width: 182
+        height: 15
+      spriteId: 73cdc06edd6dfe92749a837e85a6c225
+    linkedCells: []
+    parentIndex: 14
+  platformSettings:
+  - name: Default
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  generatePhysicsShape: 0
+  secondarySpriteTextures: []
+  spritePackingTag: 
+  canvasSize: {x: 256, y: 128}
+  previousTextureSize: {x: 512, y: 512}
