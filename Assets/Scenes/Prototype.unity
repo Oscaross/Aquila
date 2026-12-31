@@ -2110,7 +2110,7 @@ MonoBehaviour:
   startMode: 0
   devSeed: 0
   devScenario: {fileID: 0}
-  logSavingToConsole: 1
+  logSavingToConsole: 0
   gameManagers:
   - {fileID: 523121394}
   - {fileID: 152429220}

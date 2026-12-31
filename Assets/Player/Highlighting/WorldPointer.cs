@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -49,6 +48,20 @@ public class WorldPointer : MonoBehaviour
 
     private void Update()
     {
+        // TODO: this'll clash with combat mode so we will need a better system to this in the future
+        
+        // only show highlights if we're in build mode
+        if (!interact.action.enabled)
+        {
+            if (hovered)
+            {
+                Highlighter.Unhighlight(hovered.gameObject, this);
+                hovered = null;
+            }
+
+            return;
+        }
+        
         SetHovered(Pick());
         if (hold.IsHolding && !CanUseHovered()) hold.Cancel();
         
