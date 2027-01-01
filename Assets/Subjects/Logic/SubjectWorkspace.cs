@@ -1,8 +1,7 @@
-using JetBrains.Annotations;
 using UnityEngine;
 
 [RequireComponent(typeof(Building))]
-public abstract class SubjectWorkspace : EntityBehaviour<SubjectWorkspaceModel>
+public abstract class SubjectWorkspace : MonoBehaviour
 {
     public Building Building => building;
     private Building building;
@@ -23,17 +22,12 @@ public abstract class SubjectWorkspace : EntityBehaviour<SubjectWorkspaceModel>
     /// <summary>
     /// Is a worker working on this workspace?
     /// </summary>
-    public bool IsCurrentlyWorked => WorkerWhoWorksThis != null;
+    public bool IsCurrentlyWorked => Worker != null;
 
     /// <summary>
     /// The current worker who works this.
     /// </summary>
-    [CanBeNull]
-    public LegionSubject WorkerWhoWorksThis
-    {
-        get;
-        private set;
-    }
+    public LegionSubject Worker { get; private set; }
 
     public void AssignWorker(LegionSubject subject)
     {
@@ -44,8 +38,9 @@ public abstract class SubjectWorkspace : EntityBehaviour<SubjectWorkspaceModel>
             Debug.LogError("Can't assign a worker to a workspace that is already being worked.", this);
             return;
         }
-        
-        WorkerWhoWorksThis = subject;
+
+        Worker = subject;
+        OnWorkerAssigned();
     }
 
     protected abstract void OnWorkerAssigned();
@@ -53,25 +48,11 @@ public abstract class SubjectWorkspace : EntityBehaviour<SubjectWorkspaceModel>
     [ContextMenu("Unassign Worker")]
     public void UnassignWorker()
     {
-        if (WorkerWhoWorksThis == null)
+        if (Worker == null)
         {
             Debug.LogError("Can't fire a worker if they don't work this workspace.", this);
-            return;
         }
-        
-        WorkerWhoWorksThis = null;
-    }
-}
 
-public class SubjectWorkspaceModel : EntityData
-{
-    public SubjectWorkspaceModel(int subjectWorkerId)
-    {
-        SubjectWorkerId = subjectWorkerId;
+        Worker = null;
     }
-    
-    /// <summary>
-    /// The ID of the LegionSubject that is assigned to work on this workspace, -1 if none is assigned.
-    /// </summary>
-    public int SubjectWorkerId;
 }

@@ -1,6 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Enables components to find and register live object references by their save-stable IDs.
+/// </summary>
+
 public class EntityRegistry
 {
     private readonly Dictionary<int, IFindable> entities = new();

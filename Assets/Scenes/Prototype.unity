@@ -2689,7 +2689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cbec91b3c135a24cae88a67fa26082e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialSubjectCount: 0
+  initialSubjectCount: 2
   subjectPrefab: {fileID: -6567341167364343380, guid: 8e107b4c3f7c4a44d9ee60d8560b1f1a, type: 3}
   professionDefinitions:
   - {fileID: 11400000, guid: 2013fbae4a914d144bb561c5718a0483, type: 2}

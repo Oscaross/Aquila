@@ -33,7 +33,9 @@ public class LegionSubjectManager : GameManagerComponent
     public override void ResolveReferences(WorldContext ctx)
     {
         foreach (var model in save.NPCState.Subjects.Items)
+        {
             SpawnSubject(model);
+        }
     }
 
     public override void GenerateNewWorld(WorldState state)
@@ -43,7 +45,7 @@ public class LegionSubjectManager : GameManagerComponent
             state.NPCState.Subjects.Add(NewSubjectModel(Pseudorandom.HashRange(-10, 11, i, salt))); // this is the only point where we write to the save file the new subject at worldgen
     }
 
-    private static LegionSubjectModel NewSubjectModel(float xPos) => new(xPos, 0, 1f);
+    private static LegionSubjectModel NewSubjectModel(float xPos) => new(xPos, -1, 1f);
     
 
     /// <summary>
@@ -110,14 +112,6 @@ public class LegionSubjectManager : GameManagerComponent
         MatchUnemployedToJob();
     }
     
-    private LegionSubjectModel CreateNewSubject(float xPos)
-    {
-        var data = new LegionSubjectModel(xPos, 0, 1f);
-        GameSession.Current.State.NPCState.Subjects.Add(data);
-
-        return data;
-    }
-    
     [ContextMenu("Force Employment Check")]
     private void MatchUnemployedToJob()
     {
@@ -129,7 +123,7 @@ public class LegionSubjectManager : GameManagerComponent
             LegionSubject match = unemployed.OrderBy(s =>
                 Vector2.SqrMagnitude((Vector2)s.transform.position - (Vector2)workspace.transform.position)).First();
             unemployed.Remove(match);
-            match.ChangeProfession(workspace);
+            match.AssignToWorkspace(workspace);
         }
     }
 

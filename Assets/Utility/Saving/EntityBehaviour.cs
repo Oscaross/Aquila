@@ -12,24 +12,23 @@ public abstract class EntityBehaviour<TModel> : MonoBehaviour, IEntity<TModel>, 
     where TModel : EntityData
 {
     protected TModel Model { get; private set; }
+    protected EntityRegistry Registry { get; private set; }
     public int Id => Model.Id;
-
-    private EntityRegistry registry;
 
     public void Bind(TModel model, WorldContext context)
     {
         if (Model != null) throw new InvalidOperationException($"{name} is already bound to entity Id {Id}!");
         
         Model = model;
-        registry = context.Registry;
+        Registry = context.Registry;
 
-        if (registry == null)
+        if (Registry == null)
         {
             Debug.LogError($"{name}: entity tried to bind but no registry object exists! Check the WorldContext object.");
             return;
         }
         
-        registry.Register(this);
+        Registry.Register(this);
         OnBind(context);
     }
     
@@ -41,7 +40,7 @@ public abstract class EntityBehaviour<TModel> : MonoBehaviour, IEntity<TModel>, 
 
     protected void OnDestroy()
     {
-        registry?.Unregister(this);
+        Registry?.Unregister(this);
         AfterDestroyed();
     }
     

@@ -1,68 +1,80 @@
 using JetBrains.Annotations;
 using UnityEngine;
 
+[RequireComponent(typeof(Pathfinder))]
 public class LegionSubject : EntityBehaviour<LegionSubjectModel>
 {
-    [SerializeField] [CanBeNull] private SubjectWorkspace currentWorkspace;
+    [CanBeNull] public SubjectWorkspace Workspace { get; private set; }
     
-    protected override void OnBind(WorldContext context)
-    {
-        // Try resolve the instance of the workspace we were assigned to, if none exists then this gives us no workspace so it'll remain null
-        if (context.Registry.TryGet(Model.CurrentWorkspaceID, out Building buildingWithWorkspace)) currentWorkspace = buildingWithWorkspace.GetComponent<SubjectWorkspace>();
-        
-        transform.position = new Vector3(Model.XPos, legion.GetYPosAt(Model.XPos), 0f);
-    }
-    
-    public bool IsEmployed => currentWorkspace != null;
-
-    private Legion legion;
+    public bool IsEmployed => Workspace != null;
 
     public float Morale => Model.Morale;
 
     public Profession Profession =>
-        IsEmployed ? currentWorkspace!.RequiredProfession : Profession.Unemployed;
+        IsEmployed ? Workspace!.RequiredProfession : Profession.Unemployed;
 
+    public Pathfinder Pathfinder { get; private set; }
+    
+    [CanBeNull] public NpcTask CurrentTask { get; private set; }
+    
+    // the brain of the subject, depending on its role, that picks its next actions based on profession-specific logic
     private ProfessionBehaviour behaviour;
+    // attributes about that profession, like their health, how fast they can walk/run, how long they idle, etc...
+    public ProfessionDefinition ProfessionDefinition { get; private set; }
+    
+    protected override void OnBind(WorldContext context)
+    {
+        transform.position = new Vector3(Model.XPos, legion.GetYPosAt(Model.XPos), 0f);
 
-    private void FixedUpdate() =>
+        SubjectWorkspace saved = null;
+        // Try resolve the instance of the workspace we were assigned to, if none exists then this gives us no workspace so it'll remain null
+        if (context.Registry.TryGet(Model.CurrentWorkspaceID, out Building building))
+            saved = building.GetComponent<SubjectWorkspace>();
+        
+        AssignToWorkspace(saved);
+    }
+
+    private void FixedUpdate()
+    {
         Model.XPos = transform.position.x;
+        
+        if (CurrentTask is null or { IsDone: true }) SwitchTo(behaviour.ChooseNextTask());
+        
+        CurrentTask?.Tick();
+    }
 
+    private Legion legion;
+    
     private void Awake()
     {
         legion = GetComponentInParent<Legion>();
+        Pathfinder = GetComponent<Pathfinder>();
     }
 
     /// <summary>
     /// Assigns the worker to a new workspace and profession.
     /// </summary>
     /// <param name="newWorkspace">The reference to the workspace, which must derive from SubjectWorkspace. The argument is nullable, and if it is null then the profession is set to unemployed.</param>
-    public void ChangeProfession(SubjectWorkspace newWorkspace)
+    public void AssignToWorkspace(SubjectWorkspace newWorkspace)
     {
-        // Deactivate all Profession related scripts from before
-        var professionScripts = GetComponentsInChildren<ProfessionBehaviour>();
-
-        foreach (var script in professionScripts)
-        {
-            script.OnChangedFromThisProfession();
-            script.enabled = false;
-            Destroy(script);
-        }
-    
-        // TODO: new ID
-        // Model.CurrentWorkspaceID = 0;
-        currentWorkspace = newWorkspace;
+        SwitchTo(null); // cancel existing task
         
-        // Fetch the definition data object for this new profession and update dependent classes
-        var def = legion.SubjectManager.GetDefinitionFor(Profession);
-        behaviour.Definition = def;
+        if (Workspace) Workspace.UnassignWorker();
+        Workspace = newWorkspace;
+        if (Workspace) Workspace.AssignWorker(this);
         
-        // Looks up the required class for the profession, checks it was found successfully then adds that behaviour as a component to this GameObject.
-        // This means that our subject keeps all of its normal attributes but is effectively swapped, 
-        
-        behaviour = Profession.AddBehaviour(gameObject);
-        
-        behaviour.AssignToWorkspace(newWorkspace);
+        Model.CurrentWorkspaceID = newWorkspace ? newWorkspace.Building.Id : -1; // null workspace => unemployed => -1
+        ProfessionDefinition = legion.SubjectManager.GetDefinitionFor(Profession);
+        behaviour = Profession.CreateBehaviour(this);
         gameObject.name = Profession.ToString();
+    }
+    
+    // TODO: Does task logic belong here?
+    public void SwitchTo(NpcTask newTask)
+    {
+        CurrentTask?.Stop();
+        CurrentTask = newTask;
+        CurrentTask?.Start(this);
     }
     
     /// <summary>
@@ -70,7 +82,12 @@ public class LegionSubject : EntityBehaviour<LegionSubjectModel>
     /// </summary>
     public void MakeUnemployed()
     {
-        ChangeProfession(null);
+        AssignToWorkspace(null);
+    }
+
+    public void PlayAnimation(string animationKey)
+    {
+        Debug.Log($"Trying to play animation with key {animationKey}.");
     }
 }
 

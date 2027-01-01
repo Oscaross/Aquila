@@ -1,5 +1,3 @@
-using UnityEngine;
-
 /// <summary>
 /// Controls the logic and behaviour for the Lumberjack class.
 /// Lumberjacks look for trees to fell within their workspace radius. If it's safe to do so, they chop these trees, then process them into packages that soldiers can bring back to gain the Wood resource.
@@ -7,13 +5,10 @@ using UnityEngine;
 
 public class LumberjackBehaviour : ProfessionBehaviour
 {
-    public override void OnChangedFromThisProfession()
-    {
-        throw new System.NotImplementedException();
-    }
+    public LumberjackBehaviour(LegionSubject subject) : base(subject) {}
     
-    protected override void OnWorkspaceReached()
+    public override NpcTask ChooseNextTask()
     {
-        throw new System.NotImplementedException();
+        return new WanderTask(-20f, 1f, 3f);
     }
 }

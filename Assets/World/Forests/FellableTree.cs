@@ -67,6 +67,8 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
         ResolveSprites();
     }
     
+    public bool IsMarkedForFelling => Model.IsMarkedForFelling;
+    
     /// <summary>
     /// If unmarked, adds the tree to the lumberjack work queue. If marked, removes it.
     /// If a lumberjack was already working on it, or some damage has been done, the tree remains partially damaged and the lumberjack will stop targetting the tree immediately.

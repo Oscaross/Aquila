@@ -12,7 +12,9 @@ public class ForestZone : Zone<ForestZoneModel>
 
     private EntityStore<FellableTreeModel> TreeData => GameSession.Current.State.ZoneState.FellableTrees;
 
-    private readonly List<FellableTree> treeInstances = new();
+    private readonly List<FellableTree> trees = new();
+    private readonly List<LegionSubject> lumberjacks = new();
+    
     private Legion legion;
 
     private void Awake() => legion = GetComponentInParent<Legion>();
@@ -42,15 +44,54 @@ public class ForestZone : Zone<ForestZoneModel>
                                    new Vector3(worldX, legion.GetYPosAt(worldX), 0f),
                                    Quaternion.identity, transform);
         instance.Bind(tree, context);
-        treeInstances.Add(instance);
+        trees.Add(instance);
     }
 
     private void FixedUpdate()
     {
         var currTick = GameSession.Current.TicksElapsed;
+        
+        // runs each second to avoid wasted computation
         if (currTick % Ticks.PerSecond == 0)
-            foreach (var t in treeInstances) t.Refresh(currTick);
+        {
+            foreach (var t in trees) t.Refresh(currTick);
+            MatchLumberjacks();
+        }
     }
+
+    private void MatchLumberjacks()
+    {
+        while (TryFindClosestPair(out LegionSubject lumberjack, out FellableTree tree))
+            lumberjack.SwitchTo(new ChopTreeTask(tree));
+    }
+
+    private bool TryFindClosestPair(out LegionSubject lumberjack, out FellableTree tree)
+    {
+        lumberjack = null;
+        tree = null;
+        float dxMin = float.MaxValue;    // best across ALL pairs
+
+        foreach (FellableTree t in trees.Where(t => t.IsMarkedForFelling))
+        {
+            foreach (LegionSubject l in lumberjacks.Where(IsFree))
+            {
+                float dx = Mathf.Abs(l.transform.position.x - t.transform.position.x);
+                if (dx >= dxMin) continue;
+
+                dxMin = dx;
+                lumberjack = l;
+                tree = t;
+            }
+        }
+
+        return tree;
+    }
+    
+    // TODO: make this look for a task of type Sequence (WanderTask : Sequence) rather than MoveToTask
+    private static bool IsFree(LegionSubject l) => l.CurrentTask is MoveToTask or IdleTask;
 }
 
-public class ForestZoneModel : ZoneModel { }
+public class ForestZoneModel : ZoneModel
+{
+
+}
