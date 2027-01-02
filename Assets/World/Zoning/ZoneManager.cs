@@ -9,8 +9,9 @@ using UnityEngine;
 
 public class ZoneManager : GameManagerComponent
 {
-    private List<Zone> zoneInstances = new();
+    private readonly List<Zone> zoneInstances = new();
     [SerializeField] private Zone[] zonePrefabs;
+    
     private EntityStore<ZoneModel> Zones => save.ZoneState.Zones;
     
     /// <summary>

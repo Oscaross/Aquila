@@ -54,7 +54,7 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
         
         saplings = saplingModel.growthPhases;
         
-        ResolveSprites(); 
+        ResolveSprites();
     }
 
     // performance critical: ticks each second
@@ -67,6 +67,33 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
         ResolveSprites();
     }
     
+    /// <summary>
+    /// Two work stages: chopping the tree and processing the tree. This function decrements the work needed until we reach the next work phase.
+    /// <param name="percentageOfMax">The work required for each phase is 100.</param>
+    /// </summary>
+    /// <returns>True if we did enough work to advance to the next work stage, false otherwise.</returns>
+    public void DoWork(int percentageOfMax)
+    {
+        Model.WorkRemaining -= percentageOfMax;
+        ResolveWorkStage();
+    }
+
+    public FellableTreeWorkPhase WorkPhase => Model.WorkPhase;
+    public bool IsDone => WorkPhase == FellableTreeWorkPhase.Complete;
+    
+    // has to return whether we advanced to the next phase
+    private void ResolveWorkStage()
+    {
+        if (Model.WorkPhase == FellableTreeWorkPhase.Complete) return;
+        
+        if (Model.WorkRemaining <= 0)
+        {
+            Model.WorkRemaining = 100;
+            Model.WorkPhase++;
+        }
+    }
+    
+    // TODO: CRITICAL - THE TREE MUST REMAIN MARKED UNTIL IT IS PROCESSED, NOT JUST FELLED
     public bool IsMarkedForFelling => Model.IsMarkedForFelling;
     
     /// <summary>
@@ -79,8 +106,8 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
         ResolveSprites();
         shaker.Shake();
     }
-    
-    public bool CanInteract => !Model.HasBeenFelled;
+
+    public bool CanInteract => Model.WorkPhase == FellableTreeWorkPhase.CuttingDown;
     public float HoldSeconds => 0f;
     public void Interact() => MarkForFelling();
 
@@ -120,7 +147,6 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
             SetPart(sapling, false);
             
             // the selectables must have a collider so the game engine knows where the mouse cursor is pointing to look at them
-            // TODO: this should be component-ised in the future, because lots of things will be hoverable and selectable. This logic is not dependent on trees
             FitColliderToSprite(trunkCollider, trunk.sprite);
             FitColliderToSprite(stumpCollider, stump.sprite);
             FitColliderToSprite(leavesCollider, leaves.sprite);
@@ -136,6 +162,8 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
     
     // A collider is fitted once when it is added. When the sprites change during growth phases/the season cycle we must rebuild the collider.
     // This allows the player to pick trees with accurate collider shapes when they want them cut down.
+    
+    // TODO: This should be a global system that all point-and-hover components can use.
     private static void FitColliderToSprite(PolygonCollider2D collider, Sprite sprite)
     {
         int count = sprite.GetPhysicsShapeCount();
@@ -169,23 +197,30 @@ public class FellableTree : EntityBehaviour<FellableTreeModel>, IInteractable
 public class FellableTreeModel : EntityData
 {
     [JsonConstructor]
-    public FellableTreeModel() {}
-    
-    public FellableTreeModel(int maxHealth, int xPosPx, string speciesID, int zoneID)
+    public FellableTreeModel(int xPosPx, string speciesID, int zoneID, long plantedAtTick)
     {
-        Health = maxHealth;
+        WorkRemaining = 100;
+        WorkPhase = FellableTreeWorkPhase.CuttingDown;
         XPosPx = xPosPx;
         SpeciesID = speciesID;
         ZoneID = zoneID;
+        PlantedAtTick = plantedAtTick;
     }
     
-    public int Health;
-    public int ZoneID;
-    public long PlantedAtTick;
-    public int XPosPx;
-    public bool HasBeenFelled;
+    public int WorkRemaining;
+    public FellableTreeWorkPhase WorkPhase;
+    public readonly int ZoneID;
+    public readonly long PlantedAtTick;
+    public readonly int XPosPx;
     public bool IsMarkedForFelling;
-    public string SpeciesID;
+    public readonly string SpeciesID;
 
     [JsonIgnore] public TreeSpecies Species => ContentRegistry.Get<TreeSpecies>(SpeciesID);
+}
+
+public enum FellableTreeWorkPhase
+{
+    CuttingDown = 0,
+    Harvesting = 1,
+    Complete = 2
 }

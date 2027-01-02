@@ -26,6 +26,6 @@ public class NpcTaskSequence : NpcTask
     {
         current?.Stop();
         if (remaining.TryDequeue(out current)) current.Start(Npc);
-        else Finish();
+        else Complete();
     }
 }

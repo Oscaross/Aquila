@@ -53,6 +53,6 @@ public abstract class SubjectWorkspace : MonoBehaviour
             Debug.LogError("Can't fire a worker if they don't work this workspace.", this);
         }
 
-        Worker = null;
+        Worker.MakeUnemployed();
     }
 }

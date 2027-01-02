@@ -33,7 +33,7 @@ public class ForestZone : Zone<ForestZoneModel>
     // EVERY GAME. Runs on the INSTANCE, after the ground exists, so GetYPosAt is valid here.
     public override void SpawnContent(WorldContext context)
     {
-        foreach (var t in TreeData.Items.Where(d => !d.HasBeenFelled && d.ZoneID == Id))
+        foreach (var t in TreeData.Items.Where(d => d.ZoneID == Id))
             SpawnTree(t, context);
     }
 
@@ -54,24 +54,45 @@ public class ForestZone : Zone<ForestZoneModel>
         // runs each second to avoid wasted computation
         if (currTick % Ticks.PerSecond == 0)
         {
-            foreach (var t in trees) t.Refresh(currTick);
+            foreach (var tree in trees.Where(t => t.IsDone).ToList()) Clear(tree);
+            
+            foreach (var t in trees)
+                t.Refresh(currTick);
+            
             MatchLumberjacks();
+            
+            Debug.Log($"There are {lumberjacks.Count} lumberjacks working {gameObject.name}.");
         }
+    }
+
+    private void Clear(FellableTree tree)
+    {
+        TreeData.Remove(tree.Id);
+        trees.Remove(tree);
+        Destroy(tree.gameObject);
     }
 
     private void MatchLumberjacks()
     {
+        // Search for lumberjacks that work this forest
+        lumberjacks.Clear();
+        lumberjacks.AddRange(legion.SubjectManager.Subjects.Where(WorksHere));
+        
         while (TryFindClosestPair(out LegionSubject lumberjack, out FellableTree tree))
-            lumberjack.SwitchTo(new ChopTreeTask(tree));
+            lumberjack.SwitchTo(new FellTreeTask(tree));
     }
+
+    private bool WorksHere(LegionSubject s) =>
+        s.Profession == Profession.Lumberjack &&
+        Bounds.Contains(s.Workspace!.Building.FootprintInWorldSpace.position);
 
     private bool TryFindClosestPair(out LegionSubject lumberjack, out FellableTree tree)
     {
         lumberjack = null;
         tree = null;
-        float dxMin = float.MaxValue;    // best across ALL pairs
+        float dxMin = float.MaxValue;
 
-        foreach (FellableTree t in trees.Where(t => t.IsMarkedForFelling))
+        foreach (FellableTree t in trees.Where(IsValidTarget))
         {
             foreach (LegionSubject l in lumberjacks.Where(IsFree))
             {
@@ -86,9 +107,13 @@ public class ForestZone : Zone<ForestZoneModel>
 
         return tree;
     }
-    
-    // TODO: make this look for a task of type Sequence (WanderTask : Sequence) rather than MoveToTask
-    private static bool IsFree(LegionSubject l) => l.CurrentTask is MoveToTask or IdleTask;
+
+    private static bool IsFree(LegionSubject l) => l.CurrentTask is WanderTask;
+
+    private bool IsValidTarget(FellableTree t) => t.IsMarkedForFelling &&
+                                                  !lumberjacks.Any(l =>
+                                                      l.CurrentTask is FellTreeTask currentChop &&
+                                                      currentChop.Tree == t);
 }
 
 public class ForestZoneModel : ZoneModel

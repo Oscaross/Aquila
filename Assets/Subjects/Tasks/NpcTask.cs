@@ -26,10 +26,15 @@ public abstract class NpcTask
     /// Halts the task immediately without completing.
     /// </summary>
     public void Stop() => OnStop();
+
     /// <summary>
     /// Complete the task successfully.
     /// </summary>
-    protected void Finish() => IsDone = true;
+    protected void Complete()
+    {
+        IsDone = true;
+        OnCompleted();
+    }
 
     /// <summary>
     /// Called immediately after starting this task.
@@ -43,6 +48,10 @@ public abstract class NpcTask
     /// Called immediately after stopping this task unsucessfully.
     /// </summary>
     protected virtual void OnStop() {}
+    /// <summary>
+    /// Called immediately after successfully completing this task.
+    /// </summary>
+    protected virtual void OnCompleted() {}
 
 
 }

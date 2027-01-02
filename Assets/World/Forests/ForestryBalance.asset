@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7666b9b71e9f39f49b12dd7282fa9cb7, type: 3}
   m_Name: ForestryBalance
   m_EditorClassIdentifier: 
-  treeMaxHealth: 25
   secondsToFullyGrow: 5
   perForestCarryingCapacity: 0.4
-  minTreeSeparationPx: 22
+  minTreeSeparationWorldUnits: 2
   presets:
   - weights:
     - Type: 0

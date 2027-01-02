@@ -7,4 +7,7 @@ public static class AnimationKeys
     public const string Idle = "Idle";
     public const string Walk = "Walk";
     public const string Run = "Run";
+
+    public const string LumberjackChop = "LumberjackChop";
+    public const string LumberjackHarvest = "LumberjackHarvest";
 }

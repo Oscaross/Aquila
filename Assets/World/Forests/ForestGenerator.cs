@@ -38,7 +38,7 @@ public static class ForestGenerator
         var preset = presets[Pseudorandom.HashRange(0, presets.Length, forest.Id, ForestPresetSalt)];
 
         float ppu = GlobalConstants.PixelsPerUnit;
-        int sep = balance.minTreeSeparationPx;
+        int sep = Mathf.RoundToInt(balance.minTreeSeparationWorldUnits * GlobalConstants.PixelsPerUnit);
         int jitter = sep; // how far a tree may wander inside its slot 
         int slotW = TreeWidthPx + sep + jitter; // width of each tree slot
         int startPx = Mathf.RoundToInt(forest.Bounds.xMin * ppu);
@@ -60,7 +60,7 @@ public static class ForestGenerator
             string speciesKey = PickSpecies(species, type, key);
             if (speciesKey == null) continue;
             
-            trees.Add(new FellableTreeModel(balance.treeMaxHealth, x, speciesKey, forest.Id));
+            trees.Add(new FellableTreeModel(x, speciesKey, forest.Id, GameSession.Current.TicksElapsed));
         }
 
         return trees.ToArray();

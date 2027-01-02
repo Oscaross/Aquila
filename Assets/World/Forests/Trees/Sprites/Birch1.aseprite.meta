@@ -132,7 +132,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 359
+      y: 361
       width: 23
       height: 7
     spriteID: e90608f61ab346d4a81cd77271ec0efe
@@ -143,7 +143,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 359}
+    uvTransform: {x: 4, y: 361}
   - name: Leaves
     originalName: 
     pivot: {x: 0, y: -0.6953125}
@@ -153,7 +153,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 223
+      y: 225
       width: 156
       height: 128
     spriteID: 2d1ba03a2501da949a05fe4271146901
@@ -164,10 +164,10 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 223}
+    uvTransform: {x: 4, y: 225}
   - name: Trunk
     originalName: 
-    pivot: {x: -0.04316547, y: -0.018957347}
+    pivot: {x: -0.04316547, y: -0.0093896715}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -176,7 +176,7 @@ ScriptedImporter:
       x: 4
       y: 4
       width: 139
-      height: 211
+      height: 213
     spriteID: 5a876eb5b51a7f84c82baf4527af7e95
     spriteBone: []
     spriteOutline: []
@@ -195,7 +195,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 35
-      y: 359
+      y: 361
       width: 7
       height: 5
     spriteID: 81cb6e47388889747b8cc1eae0399ee8
@@ -206,7 +206,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 35, y: 359}
+    uvTransform: {x: 35, y: 361}
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
@@ -257,9 +257,9 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 6
-        y: 4
+        y: 2
         width: 139
-        height: 211
+        height: 213
       spriteId: 5a876eb5b51a7f84c82baf4527af7e95
     linkedCells: []
     parentIndex: -1

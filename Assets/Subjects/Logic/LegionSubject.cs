@@ -69,7 +69,10 @@ public class LegionSubject : EntityBehaviour<LegionSubjectModel>
         gameObject.name = Profession.ToString();
     }
     
-    // TODO: Does task logic belong here?
+    /// <summary>
+    /// Assigns the worker to a new task, stopping its current one and starting the new one.
+    /// </summary>
+    /// <param name="newTask">The task for the worker to start.</param>
     public void SwitchTo(NpcTask newTask)
     {
         CurrentTask?.Stop();

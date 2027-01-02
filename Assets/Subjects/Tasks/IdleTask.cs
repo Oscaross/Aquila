@@ -22,6 +22,6 @@ public class IdleTask : NpcTask
     {
         ticksRemaining--;
         
-        if (ticksRemaining <= 0) Finish();
+        if (ticksRemaining <= 0) Complete();
     }
 }

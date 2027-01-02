@@ -32,4 +32,19 @@ public class EntityStore<T> where T : EntityData
         
         return record;
     }
+    
+    /// <summary>
+    /// Removes the entity with this ID if it exists within the entity store.
+    /// </summary>
+    /// <param name="id">The ID of the entity record to remove from the store.</param>
+    /// <returns>True if the item exists and was successfully removed, false otherwise.</returns>
+    public bool Remove(int id)
+    {
+        T toRemove = items.Find(t => t.Id == id);
+
+        if (toRemove == null) return false;
+
+        items.Remove(toRemove);
+        return true;
+    }
 }

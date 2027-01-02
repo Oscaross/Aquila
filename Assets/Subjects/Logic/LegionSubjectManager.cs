@@ -17,9 +17,11 @@ public class LegionSubjectManager : GameManagerComponent
     [Tooltip("Customisable parameters that exist for each profession, such as visuals, spritesheets, move speeds, health, etc...")]
     [SerializeField] private ProfessionDefinition[] professionDefinitions;
     
-    [Header("READ-ONLY")]
-    [SerializeField] private List<LegionSubject> subjects = new();
+    
+    private List<LegionSubject> subjects = new();
     private Queue<SubjectWorkspace> jobQueue = new();
+
+    public IReadOnlyList<LegionSubject> Subjects => subjects;
     
     private WorldState save;
     private WorldContext context;
